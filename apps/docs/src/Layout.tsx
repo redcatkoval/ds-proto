@@ -14,7 +14,7 @@ const TOP = [
 ] as const;
 
 export function Layout() {
-  const { theme, setTheme } = useScope();
+  const { theme, setTheme, brand, setBrand } = useScope();
   const loc = useLocation();
   const [menu, setMenu] = useState(false);
   useEffect(() => { setMenu(false); if (!loc.hash) window.scrollTo(0, 0); }, [loc.pathname]);
@@ -26,6 +26,12 @@ export function Layout() {
         <nav className="d-top__nav" aria-label="Разделы">
           {TOP.map(([to, label, on]) => <Link key={to} to={to} className={on(loc.pathname) ? "d-top__item d-top__item--on" : "d-top__item"} aria-current={on(loc.pathname) ? "page" : undefined}>{label}</Link>)}
         </nav>
+        <label className="d-top__brand">
+          <span>Образцы в бренде</span>
+          <select className="d-input" value={brand} onChange={(e) => setBrand(e.target.value)}>
+            {snapshot.brands.map((b) => <option key={b.id} value={b.id}>{b.name}{b.status === "active" ? "" : " — проба"}</option>)}
+          </select>
+        </label>
         <div className="d-seg d-seg--small d-top__theme" role="radiogroup" aria-label="Тема">
           {[["system", "Авто"], ["light", "Светлая"], ["dark", "Тёмная"]].map(([v, l]) => <button key={v} type="button" role="radio" aria-checked={theme === v} onClick={() => setTheme(v)}>{l}</button>)}
         </div>
@@ -50,17 +56,9 @@ function Item({ to, children, end }: { to: string; children: React.ReactNode; en
 }
 
 function Sidebar({ path }: { path: string }) {
-  const { brand, setBrand } = useScope();
   const [q, setQ] = useState("");
   if (path.startsWith("/foundations")) return (
     <>
-      <label className="d-side__brand">
-        <span>Бренд</span>
-        <select className="d-input" value={brand} onChange={(e) => setBrand(e.target.value)}>
-          {snapshot.brands.map((b) => <option key={b.id} value={b.id} disabled={b.status !== "active"}>{b.name}</option>)}
-          <option disabled>Следующий бренд — ещё не заведён</option>
-        </select>
-      </label>
       <div className="d-side__group">
         <Item to="/foundations/layers">Слои и бренд</Item>
         <Item to="/foundations/primitives-global">Примитивы — общие</Item>
@@ -99,6 +97,7 @@ function Sidebar({ path }: { path: string }) {
   }
   if (path.startsWith("/brands")) return (
     <div className="d-side__group">
+      <Item to="/brands/compare">Рядом</Item>
       <div className="d-side__title">Бренды</div>
       {snapshot.brands.map((b) => <Item key={b.id} to={`/brands/${b.id}`}><span className="d-brand-chip" aria-hidden>{b.name[0]}</span>{b.name}</Item>)}
       <span className="d-side__item d-side__item--off" title="Новый бренд — папка в system/brands/ с brand.json"><span className="d-brand-chip d-brand-chip--off" aria-hidden>+</span>Следующий бренд</span>

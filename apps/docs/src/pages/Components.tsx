@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import { closedCandidates, groups, openCandidates, plural, snapshot } from "../data";
 import { LevelPill, PageHead, Section } from "../ui";
 import { LiveStatic } from "../live/Live";
+import { BrandScope } from "../scope";
 
 export function ComponentsPage() {
   return (
@@ -15,7 +16,7 @@ export function ComponentsPage() {
               {items.map((c) => (
                 <div key={c.slug} className="d-ccard">
                   <div className="d-ccard__preview" inert>
-                    {c.name === "Modal" ? <span className="d-muted">окно поверх страницы</span> : <LiveStatic c={c} />}
+                    {c.name === "Modal" ? <span className="d-muted">окно поверх страницы</span> : <BrandScope className="d-sample"><LiveStatic c={c} /></BrandScope>}
                   </div>
                   <div className="d-ccard__body">
                     <div className="d-ccard__name"><Link to={`/components/${c.slug}`}>{c.name}</Link><LevelPill level={c.maturity.level} /></div>

@@ -20,9 +20,11 @@ function store(key: string, value?: string) {
 
 type Box = { name: string; chain: string[]; rect: DOMRect };
 
-export function PreviewBar({ brand }: { brand: string }) {
+export function PreviewBar({ brand, brands, themes }: { brand: string; brands: { id: string; name: string }[]; themes: string[] }) {
   const params = new URLSearchParams(location.search);
-  const [theme, setTheme] = useState(() => params.get("theme") ?? store("admin.theme") ?? "light");
+  const [picked, setTheme] = useState(() => params.get("theme") ?? store("admin.theme") ?? "light");
+  // у бренда может быть одна тема — тогда выбирать нечего
+  const theme = themes.includes(picked) ? picked : themes[0];
   const [on, setOn] = useState(() => params.get("overlay") === "1");
   const [box, setBox] = useState<Box | null>(null);
   const [onScreen, setOnScreen] = useState<[string, number][]>([]);
@@ -36,7 +38,7 @@ export function PreviewBar({ brand }: { brand: string }) {
   const bar = useRef<HTMLDivElement>(null);
   const embedded = params.get("embed") === "1";
 
-  useEffect(() => { document.documentElement.dataset.theme = theme; store("admin.theme", theme); }, [theme]);
+  useEffect(() => { document.documentElement.dataset.theme = theme; store("admin.theme", picked); }, [theme, picked]);
   useEffect(() => { document.documentElement.toggleAttribute("data-pv-on", on); if (!on) setBox(null); }, [on]);
 
   const recount = useCallback(() => {
@@ -106,6 +108,8 @@ export function PreviewBar({ brand }: { brand: string }) {
     return () => { ro.disconnect(); window.removeEventListener("resize", measure); root.removeAttribute("data-pv-bar"); root.style.removeProperty("--pv-bar-space"); };
   }, [embedded]);
 
+  const openBrand = (id: string) => { const q = new URLSearchParams(location.search); q.set("brand", id); location.search = q.toString(); };
+
   if (embedded) return null;
 
   return (
@@ -139,9 +143,12 @@ export function PreviewBar({ brand }: { brand: string }) {
       ) : null}
 
       <div className="pv-bar">
-        <span className="pv-bar__name">Предпросмотр · бренд {brand}</span>
+        <span className="pv-bar__name">Предпросмотр</span>
+        <div className="pv-seg" role="radiogroup" aria-label="Бренд">
+          {brands.map((b) => <button key={b.id} type="button" role="radio" aria-checked={b.id === brand} className="pv-seg__btn" onClick={() => openBrand(b.id)}>{b.name}</button>)}
+        </div>
         <div className="pv-seg" role="radiogroup" aria-label="Тема">
-          {[["light", "Светлая"], ["dark", "Тёмная"]].map(([v, l]) => (
+          {[["light", "Светлая"], ["dark", "Тёмная"]].filter(([v]) => themes.includes(v)).map(([v, l]) => (
             <button key={v} type="button" role="radio" aria-checked={theme === v} className="pv-seg__btn" onClick={() => setTheme(v)}>{l}</button>
           ))}
         </div>

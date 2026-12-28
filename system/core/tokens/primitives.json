@@ -229,6 +229,16 @@
     "48": 48,
     "64": 64
   },
+  "size": {
+    "28": 28,
+    "32": 32,
+    "36": 36,
+    "40": 40,
+    "44": 44,
+    "48": 48,
+    "52": 52,
+    "56": 56
+  },
   "radius": {
     "0": 0,
     "2": 2,
@@ -245,6 +255,8 @@
       "inter": "\"Inter Variable\", Inter, system-ui, sans-serif",
       "inter-tight": "\"Inter Tight Variable\", \"Inter Tight\", Inter, system-ui, sans-serif",
       "fraunces": "\"Fraunces Variable\", Fraunces, Georgia, serif",
+      "poppins": "Poppins, \"Inter Variable\", system-ui, sans-serif",
+      "rubik": "\"Rubik Variable\", Rubik, \"Inter Variable\", system-ui, sans-serif",
       "mono": "\"JetBrains Mono Variable\", ui-monospace, SFMono-Regular, Menlo, monospace"
     },
     "size": {

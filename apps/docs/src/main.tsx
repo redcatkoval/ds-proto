@@ -4,10 +4,15 @@ import { HashRouter, Navigate, Route, Routes } from "react-router-dom";
 import "@fontsource-variable/inter";
 import "@fontsource-variable/inter-tight";
 import "@fontsource-variable/jetbrains-mono";
+import "@fontsource-variable/rubik";
+import "@fontsource/poppins/400.css";
+import "@fontsource/poppins/500.css";
+import "@fontsource/poppins/600.css";
 import "@ds/ui/styles.css";
 import "./docs.css";
 import { ScopeProvider } from "./scope";
 import { Layout } from "./Layout";
+import { BrandComparePage } from "./pages/BrandCompare";
 import { OverviewPage, LevelsPage, AgentPage, RolesPage } from "./pages/Overview";
 import { FoundationPage } from "./pages/Foundations";
 import { ComponentsPage, CandidatesPage } from "./pages/Components";
@@ -17,7 +22,7 @@ import { BrandPage } from "./pages/Brands";
 import { ProductsPage, ProductPage } from "./pages/Products";
 import { AuditsPage } from "./pages/Audits";
 import { ChangesPage, ProductChangesPage } from "./pages/Changes";
-import { snapshot } from "./data";
+import { resolved } from "./data";
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
@@ -35,7 +40,8 @@ createRoot(document.getElementById("root")!).render(
             <Route path="components/candidates" element={<CandidatesPage />} />
             <Route path="components/patterns" element={<PatternsPage />} />
             <Route path="components/:slug" element={<ComponentPage />} />
-            <Route path="brands" element={<Navigate to={`/brands/${snapshot.brands[0]?.id ?? ""}`} replace />} />
+            <Route path="brands" element={<Navigate to={`/brands/${resolved.defaultBrand}`} replace />} />
+            <Route path="brands/compare" element={<BrandComparePage />} />
             <Route path="brands/:id" element={<BrandPage />} />
             <Route path="products" element={<ProductsPage />} />
             <Route path="products/:id" element={<ProductPage />} />

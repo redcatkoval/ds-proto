@@ -144,14 +144,14 @@ function parseComponent(file, name) {
 }
 
 // ---------- токены в CSS ----------
-const ALLOWED_VAR = /^--(color|radius|font|shadow|space|font-size|font-weight)-/;
+const ALLOWED_VAR = /^--(color|radius|size|font|shadow|space|font-size|font-weight)-/;
 function scanCss(file) {
   const src = blankComments(read(file), file);
   const used = new Set();
   const violations = [];
   for (const m of varRefs(src)) {
     used.add(m.name);
-    if (!ALLOWED_VAR.test(m.name)) violations.push({ line: lineOf(src, m.index), kind: "слой", text: m.name, why: "ссылка мимо семантики: компонентам можно только --color-*, --radius-*, --font-*, --shadow-* и шкалы" });
+    if (!ALLOWED_VAR.test(m.name)) violations.push({ line: lineOf(src, m.index), kind: "слой", text: m.name, why: "ссылка мимо семантики: компонентам можно только --color-*, --radius-*, --size-*, --font-*, --shadow-* и шкалы" });
   }
   for (const m of colorLiterals(src)) {
     violations.push({ line: lineOf(src, m.index), kind: "литерал", text: m.text, why: "цвет числом или именем, а не токеном" });
@@ -406,9 +406,11 @@ const candidates = exists(candDir) ? fs.readdirSync(candDir).filter((f) => /^C-\
 // ---------- бренды ----------
 const stringsSrc = read(path.join(UI, "strings.tsx"));
 const baseStrings = Object.fromEntries([...stringsSrc.matchAll(/^\s+"([a-zA-Z.]+)":\s*"([^"]*)"/gm)].map((m) => [m[1], m[2]]));
-const brandDependent = resolved.semantic
-  .filter((t) => Object.values(t.values).some((b) => ["light", "dark"].some((th) => b[th].chain.some((x) => x.startsWith("accent") || x.startsWith("brand")))))
-  .map((t) => t.cssVar);
+// роль зависит от бренда, если в её цепочке есть место, которое бренд заполнил сам
+const ownStep = (x) => /^(accent|neutral|brand)\./.test(x);
+const rolesOfBrand = (id) => resolved.semantic.filter((t) => ["light", "dark"].some((th) => t.values[id][th].chain.some(ownStep))).map((t) => t.cssVar);
+const brandRoles = Object.fromEntries(Object.keys(resolved.brands).map((id) => [id, rolesOfBrand(id)]));
+const brandDependent = resolved.semantic.map((t) => t.cssVar).filter((v) => Object.values(brandRoles).some((r) => r.includes(v)));
 const BR = path.join(ROOT, "system/brands");
 const brands = fs.readdirSync(BR).filter((d) => exists(path.join(BR, d, "brand.json"))).sort().map((d) => {
   const b = JSON.parse(read(path.join(BR, d, "brand.json")));
@@ -425,7 +427,8 @@ const brands = fs.readdirSync(BR).filter((d) => exists(path.join(BR, d, "brand.j
     products: products.filter((p) => p.brand === d).map((p) => p.id),
     docs, strings,
     tokenOverrides: Object.entries(b.tokens ?? {}).map(([k, v]) => ({ key: k, value: v })),
-    affected: components.filter((c) => c.tokens.used.some((t) => brandDependent.includes(t))).map((c) => c.name),
+    roles: brandRoles[d],
+    affected: components.filter((c) => c.tokens.used.some((t) => brandRoles[d].includes(t))).map((c) => c.name),
     problems: strings.filter((x) => !x.valid).map((x) => `формулировка ${x.key} — такого ключа в компонентах нет`),
   };
 });

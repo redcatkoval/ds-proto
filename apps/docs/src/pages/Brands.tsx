@@ -1,8 +1,8 @@
-import { useState } from "react";
 import { Link, Navigate, useParams, useSearchParams } from "react-router-dom";
-import { Button, Checkbox, DataTable, MiniCard, StatusBadge, Tabs, Tag, TextInput, Toggle } from "@ds/ui";
+import { DataTable } from "@ds/ui";
 import { brandById, brandDoc, plural, productById, resolved, snapshot } from "../data";
-import { useScope } from "../scope";
+import { BrandScope } from "../scope";
+import { BrandSample, SlotTable } from "./BrandCompare";
 import { ProductCard } from "../ProductCard";
 import { Badge, CompLink, Markdown, PageHead, Section } from "../ui";
 
@@ -21,9 +21,9 @@ export function BrandPage() {
     <article className="d-page">
       <PageHead crumb={<><Link to="/brands">Бренды</Link></>} title={b.name} lead={<p>{b.tagline}</p>}>
         <dl className="d-meta">
-          <div><dt>Состояние</dt><dd><Badge tone="good">активный</Badge></dd></div>
+          <div><dt>Состояние</dt><dd>{b.status === "active" ? <Badge tone="good">активный</Badge> : <Badge>проба</Badge>}</dd></div>
           <div><dt>Язык продуктов</dt><dd>{b.language}</dd></div>
-          <div><dt>Продукты</dt><dd>{b.products.map((p) => productById[p]?.name).join(", ")}</dd></div>
+          <div><dt>Продукты</dt><dd>{b.products.map((p) => productById[p]?.name).join(", ") || "пока нет"}</dd></div>
           <div><dt>Папка</dt><dd><code>system/brands/{b.id}/</code></dd></div>
         </dl>
         {b.problems.length ? <div className="d-callout d-callout--bad">{b.problems.join("; ")}</div> : null}
@@ -57,7 +57,7 @@ function About({ id }: { id: string }) {
             ["Тон голоса", "как говорим", "voice"], ["Словарь", "какими словами", "glossary"], ["Изображения", "фото, иконки, аватары", "imagery"],
             ["Визуальный слой", `${b.tokenOverrides.length} ${plural(b.tokenOverrides.length, "токен", "токена", "токенов")} бренда, меняют вид ${b.affected.length} ${plural(b.affected.length, "компонента", "компонентов", "компонентов")}`, "visual"],
             ["Формулировки", `${b.strings.length} ${plural(b.strings.length, "слово", "слова", "слов")} внутри общих компонентов`, "wording"],
-            ["Продукты", b.products.map((p) => productById[p]?.name).join(", "), "products"],
+            ["Продукты", b.products.map((p) => productById[p]?.name).join(", ") || "пока нет", "products"],
           ].map(([t, d, tab]) => <Link key={t} to={`/brands/${id}?tab=${tab}`} className="d-card d-card--link"><div className="d-card__label">{t}</div><div className="d-card__note">{d}</div></Link>)}
         </div>
       </Section>
@@ -72,51 +72,33 @@ function Doc({ id, file, note }: { id: string; file: string; note: string }) {
   const src = brandDoc(id, file);
   return (
     <Section title={(src && /^#\s+(.+)$/m.exec(src)?.[1]) || file} note={<>{note} Источник: <code>system/brands/{id}/{file}</code></>}>
-      {src ? <Markdown src={src} /> : <p className="d-prose d-muted">Файла нет.</p>}
+      {src ? <Markdown src={src} /> : <p className="d-prose d-muted">Пока не заведено: файла <code>{file}</code> у бренда нет.</p>}
     </Section>
   );
 }
 
 function Visual({ id }: { id: string }) {
   const b = brandById[id];
-  const { resolvedTheme } = useScope();
-  const accent = resolved.brands[id]?.accent;
-  const ramp = accent ? resolved.primitives.ramps[accent] : null;
-  const [tab, setTab] = useState("details");
-  const [view, setView] = useState("week");
-  const [on, setOn] = useState(true);
-  const [email, setEmail] = useState("ana.ferreira@mail.pt");
-  const what: Record<string, string> = { accent: "Акцентный ряд", "font.display": "Шрифт заголовков", "radius.control": "Скругление кнопок и полей", "radius.surface": "Скругление панелей" };
+  const own = resolved.slots.filter((x) => x.values[id]?.own).length;
+  const contrast = resolved.brands[id]?.contrast ?? [];
+  const low = contrast.filter((c) => !c.ok);
   return (
     <>
-      <Section title="Что бренд меняет" note="Ровно четыре токена. Остальные роли — общие для всех брендов.">
+      <Section title="Как это выглядит" note={<>Общие компоненты в бренде — тот же код, что в продуктах. <Link to="/brands/compare">Все бренды рядом</Link></>}>
+        <div className="d-brandview"><BrandSample id={id} /></div>
+      </Section>
+      <Section title="Что бренд меняет" note={`Список мест закрытый, их ${resolved.slots.length}. ${b.name} заполнил ${own}, остальное — по умолчанию.`}>
+        <SlotTable ids={[id]} />
+      </Section>
+      <Section title="Читается ли текст" note={low.length ? `Ниже порога 4.5 — ${low.length} из ${contrast.length}. Система считает и показывает, решение за человеком.` : `Все ${contrast.length} сочетаний проходят порог 4.5.`}>
         <div className="d-tablewrap"><table className="d-table">
-          <thead><tr><th>Что</th><th>Значение</th><th aria-label="Образец" /></tr></thead>
-          <tbody>{b.tokenOverrides.map((o) => (
-            <tr key={o.key}>
-              <td>{what[o.key] ?? o.key}</td><td><code>{o.value.replace(/[{}]/g, "")}</code></td>
-              <td>
-                {o.key === "accent" && ramp ? <span className="d-mini-ramp">{ramp[resolvedTheme].map((h, i) => <span key={i} style={{ background: h }} />)}</span> : null}
-                {o.key === "font.display" ? <span className="ds-root" data-brand={id} style={{ fontFamily: "var(--font-display)", fontSize: 20, fontWeight: 600 }}>Northfield Supply</span> : null}
-                {o.key.startsWith("radius") ? <span className="ds-root d-radius" data-brand={id} style={{ borderRadius: `var(--radius-${o.key.split(".")[1]})` }} /> : null}
-              </td>
-            </tr>
+          <thead><tr><th>Где</th><th>Тема</th><th>Образец</th><th>Контраст</th></tr></thead>
+          <tbody>{[...low, ...contrast.filter((c) => c.ok)].map((c) => (
+            <tr key={c.what + c.theme}><td>{c.what}</td><td>{c.theme === "dark" ? "тёмная" : "светлая"}</td><td><span className="d-contrast" style={{ background: c.on, color: c.text }}>Текст</span></td><td>{c.ratio.toFixed(2)} {c.ok ? <Badge tone="good">хватает</Badge> : <Badge tone="attention">мало</Badge>}</td></tr>
           ))}</tbody>
         </table></div>
       </Section>
-      <Section title="Как это выглядит" note="Общие компоненты в бренде — тот же код, что в продуктах.">
-        <div className="d-brand-sample ds-root" data-brand={id} data-theme={resolvedTheme}>
-          <div className="d-brand-sample__row"><Button variant="primary">Save product</Button><Button>Cancel</Button><StatusBadge tone="success">Paid</StatusBadge><Tag color="accent">Wholesale</Tag></div>
-          <Tabs label="Product sections" value={tab} onChange={setTab} items={[{ id: "details", label: "Details" }, { id: "variants", label: "Variants", count: 3 }, { id: "media", label: "Media" }]} />
-          <div className="d-brand-sample__grid">
-            <TextInput id={`bs-email-${id}`} label="Email" type="email" value={email} onChange={setEmail} />
-            <Toggle label="Period" value={view} onChange={setView} options={[{ value: "day", label: "Day" }, { value: "week", label: "Week" }, { value: "month", label: "Month" }]} />
-          </div>
-          <Checkbox label="Email me about new orders" checked={on} onChange={setOn} />
-          <div className="d-brand-sample__grid"><MiniCard title="Revenue" value="€12,480.00" caption="last 30 days" tag={{ label: "+8%", color: "green" }} /><MiniCard title="To fulfil" value="2" caption="paid, not shipped" /></div>
-        </div>
-      </Section>
-      <Section title={`Компоненты, у которых бренд меняет вид: ${b.affected.length}`} note="Они берут акцент, шрифт заголовков или скругление бренда. Остальные выглядят одинаково во всех брендах.">
+      <Section title={`Компоненты, у которых бренд меняет вид: ${b.affected.length}`} note="Они берут хотя бы одно значение, которое бренд задал сам.">
         <div className="d-chips">{b.affected.map((n) => <CompLink key={n} name={n} />)}</div>
       </Section>
     </>
@@ -146,17 +128,19 @@ function Wording({ id }: { id: string }) {
         </table></div>
       </Section>
       <Section title="Вживую" note="Пустая таблица говорит словами бренда.">
-        <div className="d-brand-sample ds-root" data-brand={id}>
+        <BrandScope brand={id} className="d-brand-sample">
           <DataTable label="Orders" columns={[{ key: "order", header: "Order" }, { key: "customer", header: "Customer" }, { key: "total", header: "Total", align: "end" }]} rows={[]} />
-        </div>
+        </BrandScope>
       </Section>
     </>
   );
 }
 
 function Products({ id }: { id: string }) {
+  const b = brandById[id];
   return (
     <Section title="Продукты бренда" note="Продукт живёт под одним брендом: берёт его токены, слова, картинки и тон голоса.">
+      {b.products.length ? null : <p className="d-prose d-muted">Продуктов под этим брендом пока нет.</p>}
       <div className="d-pcards">{snapshot.products.filter((p) => p.brand === id).map((p) => <ProductCard key={p.id} p={p} />)}</div>
     </Section>
   );

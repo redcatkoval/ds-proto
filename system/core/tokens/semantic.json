@@ -1,47 +1,58 @@
 {
-  "$description": "Слой 3. Роли. Ссылается на бренд и примитивы. Компоненты ссылаются только сюда (и на разрешённые шкалы отступов и размеров шрифта). Ряд {accent.N} — акцент текущего бренда.",
+  "$description": "Слой 3. Роли. Ссылается на бренд и примитивы. Компоненты ссылаются только сюда (и на разрешённые шкалы отступов и размеров шрифта). Ряд {accent.N} — акцент текущего бренда, {neutral.N} — его серый ряд, {brand.<ключ>} — место из brand-slots.json. Назначение каждой роли — в semantic.docs.json.",
   "color": {
     "background": {
-      "base":    "{grey.1}",
-      "subtle":  "{grey.2}",
-      "muted":   "{grey.3}",
+      "base":    "{brand.background.base}",
+      "subtle":  "{brand.background.subtle}",
+      "muted":   "{brand.background.muted}",
       "overlay": { "light": "rgba(17,17,19,0.48)", "dark": "rgba(0,0,0,0.64)" }
     },
     "surface": {
-      "raised":  { "light": "{color.white}", "dark": "{grey.2}" },
-      "sunken":  "{grey.2}"
+      "raised":  "{brand.surface.raised}",
+      "sunken":  "{neutral.2}"
     },
     "text": {
-      "strong":    "{grey.12}",
-      "medium":    "{grey.11}",
-      "soft":      "{grey.10}",
-      "disabled":  "{grey.8}",
-      "on-accent": { "light": "{color.white}", "dark": "{color.white}" },
+      "strong":    "{neutral.12}",
+      "medium":    "{neutral.11}",
+      "soft":      "{neutral.10}",
+      "disabled":  "{neutral.8}",
+      "on-accent": "{brand.primary.text}",
+      "on-accent-press": "{brand.primary.text-press}",
+      "on-danger": "{brand.danger.text}",
       "accent":    "{accent.11}",
-      "danger":    "{red.11}",
+      "danger":    "{brand.danger.message}",
       "success":   "{green.11}",
       "warning":   "{amber.11}"
     },
     "stroke": {
-      "soft":   "{grey.4}",
-      "medium": "{grey.6}",
-      "strong": "{grey.8}",
-      "focus":  "{accent.8}",
-      "danger": "{red.8}"
+      "soft":   "{neutral.4}",
+      "medium": "{neutral.6}",
+      "strong": "{neutral.8}",
+      "focus":  "{brand.focus}",
+      "danger": "{brand.danger.stroke}"
     },
     "control": {
-      "primary-rest":    "{accent.9}",
-      "primary-hover":   "{accent.10}",
-      "primary-press":   "{accent.11}",
-      "secondary-rest":  { "light": "{color.white}", "dark": "{grey.3}" },
-      "secondary-hover": { "light": "{grey.2}", "dark": "{grey.4}" },
-      "secondary-press": { "light": "{grey.3}", "dark": "{grey.5}" },
-      "ghost-hover":     "{grey.3}",
-      "ghost-press":     "{grey.4}",
-      "danger-rest":     "{red.9}",
-      "danger-hover":    "{red.10}",
+      "primary-rest":    "{brand.primary.from}",
+      "primary-rest-end": "{brand.primary.to}",
+      "primary-hover":   "{brand.primary.hover}",
+      "primary-press":   "{brand.primary.press}",
+      "secondary-rest":  "{brand.secondary.fill}",
+      "secondary-hover": "{brand.secondary.hover}",
+      "secondary-press": "{brand.secondary.press}",
+      "secondary-text":  "{brand.secondary.text}",
+      "secondary-text-hover": "{brand.secondary.text-hover}",
+      "secondary-stroke": "{brand.secondary.stroke}",
+      "secondary-stroke-hover": "{brand.secondary.stroke-hover}",
+      "ghost-hover":     "{brand.ghost.hover}",
+      "ghost-press":     "{brand.ghost.press}",
+      "danger-rest":     "{brand.danger.fill}",
+      "danger-hover":    "{brand.danger.hover}",
       "selected":        "{accent.3}",
       "checked":         "{accent.9}"
+    },
+    "field": {
+      "rest":   "{brand.field.fill}",
+      "stroke": "{brand.field.stroke}"
     },
     "accent": {
       "soft":   "{accent.3}",
@@ -60,27 +71,35 @@
       "info-solid":    "{blue.9}"
     },
     "tag": {
-      "grey-bg": "{grey.3}",   "grey-text": "{grey.11}",
+      "grey-bg": "{neutral.3}",   "grey-text": "{neutral.11}",
       "blue-bg": "{blue.3}",   "blue-text": "{blue.11}",
       "green-bg": "{green.3}", "green-text": "{green.11}",
       "amber-bg": "{amber.3}", "amber-text": "{amber.11}",
       "red-bg": "{red.3}",     "red-text": "{red.11}",
-      "accent-bg": "{accent.3}", "accent-text": "{accent.11}"
+      "accent-bg": "{brand.badge.fill}", "accent-text": "{brand.badge.text}"
     }
   },
   "radius": {
     "control": "{brand.radius.control}",
+    "field":   "{brand.radius.field}",
     "surface": "{brand.radius.surface}",
+    "badge":   "{brand.radius.badge}",
     "small":   "{radius.4}",
     "pill":    "{radius.full}"
   },
   "font": {
     "display": "{brand.font.display}",
-    "text":    "{font.family.inter}",
+    "text":    "{brand.font.text}",
     "mono":    "{font.family.mono}"
   },
+  "size": {
+    "control-sm":   "{brand.size.control-sm}",
+    "control-md":   "{brand.size.control-md}",
+    "control-text": "{brand.size.control-text}",
+    "field":        "{brand.size.field}"
+  },
   "shadow": {
-    "raised":  { "light": "0 1px 2px rgba(17,17,19,0.06), 0 0 0 1px rgba(17,17,19,0.06)", "dark": "0 0 0 1px rgba(255,255,255,0.06)" },
+    "raised":  "{brand.shadow.raised}",
     "overlay": { "light": "0 12px 32px rgba(17,17,19,0.16), 0 0 0 1px rgba(17,17,19,0.08)", "dark": "0 12px 32px rgba(0,0,0,0.5), 0 0 0 1px rgba(255,255,255,0.08)" }
   }
 }

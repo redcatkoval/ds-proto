@@ -1,0 +1,71 @@
+{
+  "$description": "Слой 2. Места, которые бренд может заполнить, — закрытый список. Бренд заполняет их в system/brands/<id>/brand.json → tokens. Не заполнил — действует default. Обязательное место одно: accent. Значение: ссылка на примитив, на ступень своего ряда {accent.N} / {neutral.N} или на свой цвет {palette.<имя>}.",
+  "slots": {
+    "accent":              { "type": "ramp",   "group": "Цвет",      "title": "Акцентный ряд", "about": "12 ступеней главного цвета: готовый ряд системы или свой, построенный из одного цвета", "required": true },
+    "neutral":             { "type": "ramp",   "group": "Цвет",      "title": "Серый ряд", "about": "Фоны, линии и тексты", "default": "{color.grey}" },
+    "background.base":     { "type": "color",  "group": "Цвет",      "title": "Фон страницы", "default": "{neutral.1}" },
+    "background.subtle":   { "type": "color",  "group": "Цвет",      "title": "Фон под карточками", "default": "{neutral.2}" },
+    "background.muted":    { "type": "color",  "group": "Цвет",      "title": "Приглушённая подложка", "default": "{neutral.3}" },
+    "surface.raised":      { "type": "color",  "group": "Цвет",      "title": "Поверхность карточки", "default": { "light": "{color.white}", "dark": "{neutral.2}" } },
+    "focus":               { "type": "color",  "group": "Цвет",      "title": "Рамка фокуса", "default": "{accent.8}" },
+
+    "primary.from":        { "type": "color",  "group": "Главная кнопка", "title": "Заливка", "about": "Если задан и конец градиента — его начало", "default": "{accent.9}" },
+    "primary.to":          { "type": "color",  "group": "Главная кнопка", "title": "Конец градиента", "about": "Не задан — заливка ровная", "default": "{brand.primary.from}" },
+    "primary.hover":       { "type": "color",  "group": "Главная кнопка", "title": "Под курсором", "default": "{accent.10}" },
+    "primary.press":       { "type": "color",  "group": "Главная кнопка", "title": "Нажатие", "default": "{accent.11}" },
+    "primary.text":        { "type": "color",  "group": "Главная кнопка", "title": "Текст на акценте", "default": "{color.white}" },
+    "primary.text-press":  { "type": "color",  "group": "Главная кнопка", "title": "Текст при нажатии", "default": "{brand.primary.text}" },
+
+    "secondary.fill":      { "type": "color",  "group": "Вторая кнопка", "title": "Заливка", "default": { "light": "{color.white}", "dark": "{neutral.3}" } },
+    "secondary.hover":     { "type": "color",  "group": "Вторая кнопка", "title": "Под курсором", "default": { "light": "{neutral.2}", "dark": "{neutral.4}" } },
+    "secondary.press":     { "type": "color",  "group": "Вторая кнопка", "title": "Нажатие", "default": { "light": "{neutral.3}", "dark": "{neutral.5}" } },
+    "secondary.text":      { "type": "color",  "group": "Вторая кнопка", "title": "Текст", "default": "{neutral.12}" },
+    "secondary.text-hover": { "type": "color", "group": "Вторая кнопка", "title": "Текст под курсором", "default": "{brand.secondary.text}" },
+    "secondary.stroke":    { "type": "color",  "group": "Вторая кнопка", "title": "Обводка", "default": "{neutral.6}" },
+    "secondary.stroke-hover": { "type": "color", "group": "Вторая кнопка", "title": "Обводка под курсором", "default": "{brand.secondary.stroke}" },
+    "ghost.hover":         { "type": "color",  "group": "Вторая кнопка", "title": "Тихая кнопка: под курсором", "default": "{neutral.3}" },
+    "ghost.press":         { "type": "color",  "group": "Вторая кнопка", "title": "Тихая кнопка: нажатие", "default": "{neutral.4}" },
+
+    "field.fill":          { "type": "color",  "group": "Поля", "title": "Фон поля", "default": "{brand.surface.raised}" },
+    "field.stroke":        { "type": "color",  "group": "Поля", "title": "Рамка поля", "default": "{neutral.6}" },
+
+    "danger.fill":         { "type": "color",  "group": "Ошибка", "title": "Заливка опасной кнопки", "default": "{red.9}" },
+    "danger.hover":        { "type": "color",  "group": "Ошибка", "title": "Опасная кнопка под курсором", "default": "{red.10}" },
+    "danger.text":         { "type": "color",  "group": "Ошибка", "title": "Текст опасной кнопки", "default": "{color.white}" },
+    "danger.message":      { "type": "color",  "group": "Ошибка", "title": "Текст ошибки", "default": "{red.11}" },
+    "danger.stroke":       { "type": "color",  "group": "Ошибка", "title": "Рамка поля с ошибкой", "default": "{red.8}" },
+
+    "badge.fill":          { "type": "color",  "group": "Бейдж", "title": "Фон бейджа бренда", "default": "{accent.3}" },
+    "badge.text":          { "type": "color",  "group": "Бейдж", "title": "Текст бейджа бренда", "default": "{accent.11}" },
+
+    "radius.control":      { "type": "radius", "group": "Скругления", "title": "Кнопки", "default": "{radius.6}" },
+    "radius.field":        { "type": "radius", "group": "Скругления", "title": "Поля", "default": "{brand.radius.control}" },
+    "radius.surface":      { "type": "radius", "group": "Скругления", "title": "Карточки и окна", "default": "{radius.10}" },
+    "radius.badge":        { "type": "radius", "group": "Скругления", "title": "Бейджи", "default": "{radius.4}" },
+
+    "size.control-sm":     { "type": "size",   "group": "Высоты", "title": "Маленькая кнопка", "default": "{size.32}" },
+    "size.control-md":     { "type": "size",   "group": "Высоты", "title": "Обычная кнопка", "default": "{size.40}" },
+    "size.control-text":   { "type": "font-size", "group": "Высоты", "title": "Текст обычной кнопки", "default": "{font.size.14}" },
+    "size.field":          { "type": "size",   "group": "Высоты", "title": "Поле", "default": "{size.36}" },
+
+    "font.display":        { "type": "font",   "group": "Шрифт", "title": "Заголовки", "default": "{font.family.inter-tight}" },
+    "font.text":           { "type": "font",   "group": "Шрифт", "title": "Текст", "default": "{font.family.inter}" },
+    "shadow.raised":       { "type": "shadow", "group": "Тени", "title": "Тень карточки", "about": "Значением или none", "default": { "light": "0 1px 2px rgba(17,17,19,0.06), 0 0 0 1px rgba(17,17,19,0.06)", "dark": "0 0 0 1px rgba(255,255,255,0.06)" } }
+  },
+  "contrast": [
+    { "what": "Текст на главной кнопке",             "text": "color.text.on-accent", "on": "color.control.primary-rest" },
+    { "what": "Текст на главной кнопке, конец градиента", "text": "color.text.on-accent", "on": "color.control.primary-rest-end" },
+    { "what": "Главная кнопка под курсором",          "text": "color.text.on-accent", "on": "color.control.primary-hover" },
+    { "what": "Главная кнопка при нажатии",           "text": "color.text.on-accent-press", "on": "color.control.primary-press" },
+    { "what": "Текст второй кнопки",                  "text": "color.control.secondary-text", "on": "color.control.secondary-rest", "over": "color.surface.raised" },
+    { "what": "Текст опасной кнопки",                 "text": "color.text.on-danger", "on": "color.control.danger-rest" },
+    { "what": "Основной текст на карточке",           "text": "color.text.strong", "on": "color.surface.raised" },
+    { "what": "Тихий текст на карточке",              "text": "color.text.soft", "on": "color.surface.raised" },
+    { "what": "Тихий текст на странице",              "text": "color.text.soft", "on": "color.background.base" },
+    { "what": "Цветной текст на карточке",            "text": "color.text.accent", "on": "color.surface.raised" },
+    { "what": "Выбранный пункт меню",                 "text": "color.text.accent", "on": "color.control.selected" },
+    { "what": "Текст ошибки на карточке",             "text": "color.text.danger", "on": "color.surface.raised" },
+    { "what": "Текст бейджа",                         "text": "color.tag.accent-text", "on": "color.tag.accent-bg" },
+    { "what": "Текст в поле",                         "text": "color.text.strong", "on": "color.field.rest", "over": "color.surface.raised" }
+  ]
+}

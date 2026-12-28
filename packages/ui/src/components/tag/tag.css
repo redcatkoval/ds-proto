@@ -1,6 +1,6 @@
 .ds-tag {
   display: inline-flex; align-items: center; height: 22px; padding: 0 var(--space-8);
-  border-radius: var(--radius-small);
+  border-radius: var(--radius-badge);
   font-size: var(--font-size-12); font-weight: var(--font-weight-medium);
   white-space: nowrap;
 }

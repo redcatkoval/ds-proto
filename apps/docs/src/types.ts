@@ -33,7 +33,7 @@ export type Brand = {
   id: string; name: string; status: string; tagline: string; about: string; audience: string; language: string;
   products: string[]; docs: { file: string; title: string }[];
   strings: { key: string; value: string; base: string | null; valid: boolean; components: string[] }[];
-  tokenOverrides: { key: string; value: string }[]; affected: string[]; problems: string[];
+  tokenOverrides: { key: string; value: string }[]; roles: string[]; affected: string[]; problems: string[];
   illustrations: { slot: string; file: string | null; usedIn: string[] }[];
 };
 export type Product = { id: string; name: string; brand: string; url: string | null; description: string; dir: string; cover: string | null; screens: string[] };
@@ -67,9 +67,11 @@ export type LintReport = {
   findings: Finding[]; notChecked: { rule: string; component: string; product: string | null; file: string; line: number; why: string }[];
   anchorsBroken: { rule: string; component: string | null; why: string }[];
 };
+export type Theme = "light" | "dark";
 export type Resolved = {
   generated: string; rule: string; defaultBrand: string;
-  brands: Record<string, { label: string; about: string; accent: string; overrides: Record<string, string> }>;
-  primitives: { ramps: Record<string, { light: string[]; dark: string[] }>; space: Record<string, number>; radius: Record<string, number>; font: { family: Record<string, string>; size: Record<string, number>; weight: Record<string, number> } };
-  semantic: { name: string; group: string; cssVar: string; themed: boolean; layer: string; source: unknown; values: Record<string, Record<"light" | "dark", { value: string; chain: string[] }>> }[];
+  brands: Record<string, { label: string; about: string; accent: string; neutral: string; themes: Theme[]; ramps: Record<"accent" | "neutral", Record<Theme, string[]>>; overrides: Record<string, string>; contrast: { what: string; theme: Theme; text: string; on: string; ratio: number; ok: boolean }[] }>;
+  slots: { key: string; type: "ramp" | "color" | "radius" | "size" | "font-size" | "font" | "shadow"; group: string; title: string; about?: string; required?: boolean; values: Record<string, { own: boolean; value: string }> }[];
+  primitives: { ramps: Record<string, { light: string[]; dark: string[] }>; space: Record<string, number>; radius: Record<string, number>; size: Record<string, number>; font: { family: Record<string, string>; size: Record<string, number>; weight: Record<string, number> } };
+  semantic: { name: string; group: string; cssVar: string; themed: boolean; description: string; usedBy: string[]; layer: string; source: unknown; values: Record<string, Record<"light" | "dark", { value: string; chain: string[] }>> }[];
 };

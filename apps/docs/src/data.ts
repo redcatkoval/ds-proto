@@ -37,11 +37,14 @@ export function brandDoc(brand: string, file: string): string | null {
   return Object.entries(brandFiles).find(([p]) => p.endsWith(`/brands/${brand}/${file}`))?.[1] ?? null;
 }
 
-export const CRM = (import.meta.env.VITE_CRM_URL as string | undefined) ?? "http://localhost:5173";
+// Адрес продукта: из сборки (VITE_CRM_URL), иначе из product.json. Может быть папкой или файлом .html
+const BUILT = import.meta.env.VITE_CRM_URL as string | undefined;
+export const CRM = BUILT ?? "http://localhost:5173";
 export const screenUrl = (key: string, extra = "") => {
   const s = screenByKey[key];
   const p = s ? productById[s.product] : undefined;
-  return `${p?.url ?? CRM}/?${extra}${s?.route ?? ""}`;
+  const base = BUILT ?? p?.url ?? CRM;
+  return `${base}${base.endsWith(".html") ? "?" : "/?"}${extra}${s?.route ?? ""}`;
 };
 // Экран продукта, в котором лежит файл: для ссылок «посмотреть в продукте»
 export function screenForFile(file: string): string | null {

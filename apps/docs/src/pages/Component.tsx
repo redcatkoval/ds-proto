@@ -1,10 +1,10 @@
 import { useEffect, useRef, useState } from "react";
 import { Link, Navigate, useParams } from "react-router-dom";
-import { byName, bySlug, lastChange, levelMeaning, lint, plural, productById, screenByKey, screenUrl, snapshot } from "../data";
+import { byName, bySlug, lastChange, levelMeaning, lint, plural, productById, resolved, screenByKey, screenUrl, snapshot } from "../data";
 import { CompLink, ExtLink, GradeBadge, LevelPill, PageHead, ResultMark, Rich, Section, Stamp, Badge } from "../ui";
 import { Button } from "@ds/ui";
-import { Controls, Live, RuleNodes, initialProps } from "../live/Live";
-import { useScope } from "../scope";
+import { Controls, Live, LiveStatic, RuleNodes, initialProps } from "../live/Live";
+import { BrandScope, themeFor, useScope } from "../scope";
 import type { Component } from "../types";
 
 const ANCHORS: [string, string][] = [
@@ -84,7 +84,8 @@ function Preview({ c }: { c: Component }) {
   const [event, setEvent] = useState<{ name: string; n: number } | null>(null);
   const timer = useRef<number | undefined>(undefined);
   useEffect(() => { setProps(initialProps(c, example)); }, [c, example]);
-  useEffect(() => { setTheme(resolvedTheme); }, [resolvedTheme]);
+  useEffect(() => { setTheme(themeFor(brand, resolvedTheme)); }, [brand, resolvedTheme]);
+  const themes = resolved.brands[brand]?.themes ?? ["light", "dark"];
   // Пример с кнопкой — для того, что появляется по действию (Toast): кнопка меняет свойства,
   // а рамка держит фиксированный компонент внутри холста, а не внизу окна
   const trigger = c.examples[example]?.trigger;
@@ -105,14 +106,14 @@ function Preview({ c }: { c: Component }) {
             <div className="d-canvas__tools">
               <span className="d-muted">бренд {snapshot.brands.find((b) => b.id === brand)?.name}</span>
               <div className="d-seg d-seg--small" role="radiogroup" aria-label="Тема холста">
-                {[["light", "Светлая"], ["dark", "Тёмная"]].map(([v, l]) => <button key={v} type="button" role="radio" aria-checked={theme === v} onClick={() => setTheme(v as "light" | "dark")}>{l}</button>)}
+                {[["light", "Светлая"], ["dark", "Тёмная"]].filter(([v]) => themes.includes(v as "light" | "dark")).map(([v, l]) => <button key={v} type="button" role="radio" aria-checked={theme === v} onClick={() => setTheme(v as "light" | "dark")}>{l}</button>)}
               </div>
             </div>
           </div>
-          <div className={`d-canvas__stage ds-root${trigger ? " d-canvas__stage--frame" : ""}`} data-theme={theme} data-brand={brand}>
+          <BrandScope brand={brand} theme={theme} className={`d-canvas__stage${trigger ? " d-canvas__stage--frame" : ""}`}>
             {trigger ? <Button variant="secondary" onClick={() => setProps({ ...props, ...trigger.props })}>{trigger.label}</Button> : null}
             <Live c={c} props={props} onProps={setProps} onEvent={onEvent} />
-          </div>
+          </BrandScope>
           <div className="d-canvas__log" aria-live="polite">{event ? <><code>{event.name}</code> сработал{event.n > 1 ? ` · ${event.n} раза` : ""}</> : "Здесь видно, какие события отдаёт компонент."}</div>
         </div>
         <div className="d-props-panel">
@@ -128,7 +129,7 @@ function Preview({ c }: { c: Component }) {
 // Два списка: «Помни сам» — что держит в голове человек (и агент), «Подстраховано» — что
 // соблюдается само: ловит проверка или заложено в компонент.
 function Rules({ c }: { c: Component }) {
-  const { brand, resolvedTheme } = useScope();
+  const { brand, sampleTheme } = useScope();
   if (!c.contract) return (
     <Section id="rules" title="Правила" note="Контракта нет. Пока его нет, компонент остаётся черновиком: правила живут только в голове.">
       <span />
@@ -149,7 +150,7 @@ function Rules({ c }: { c: Component }) {
         <p className="d-rule__text">{r.text}</p>
         {r.why ? <p className="d-rule__why"><b>Почему:</b> {r.why}</p> : null}
         {ex ? (
-          <div className="d-rule__examples ds-root" data-theme={resolvedTheme} data-brand={brand}>
+          <div className="d-rule__examples ds-root" data-theme={sampleTheme} data-brand={brand}>
             {ex.do ? <div className="d-ex d-ex--do"><div className="d-ex__label">Так — {ex.do.caption}</div><RuleNodes nodes={ex.do.nodes} lookup={lookup} /></div> : null}
             {ex.dont ? <div className="d-ex d-ex--dont"><div className="d-ex__label">Не так — {ex.dont.caption}</div><RuleNodes nodes={ex.dont.nodes} lookup={lookup} /></div> : null}
           </div>
@@ -303,27 +304,61 @@ function Props({ c }: { c: Component }) {
           </tr>
         ))}</tbody>
       </table></div>
-      <div className="d-tokens">
-        <span className="d-muted">Берёт токены:</span>
-        {c.tokens.used.map((t) => <Link key={t} to="/foundations/semantic" className={`d-chip d-chip--mono${snapshot.brandDependentTokens.includes(t) ? " d-chip--brand" : ""}`}>{t}</Link>)}
-      </div>
+      <Tokens c={c} />
       {c.tokens.violations.length ? <ul className="d-list d-list--bad">{c.tokens.violations.map((v) => <li key={v.line + v.text}><code>{v.file}:{v.line}</code> — <code>{v.text}</code>: {v.why}</li>)}</ul> : null}
     </Section>
   );
 }
 
+// ---------- токены компонента: какой и для чего ----------
+function Tokens({ c }: { c: Component }) {
+  const { brand, sampleTheme } = useScope();
+  const roles = c.tokens.used.map((v) => resolved.semantic.find((s) => s.cssVar === v)).filter((s) => s !== undefined);
+  const scale = c.tokens.used.filter((v) => !resolved.semantic.some((s) => s.cssVar === v));
+  const own = snapshot.brands.find((b) => b.id === brand)?.roles ?? [];
+  return (
+    <>
+      <h3 className="d-h3">Какие токены берёт</h3>
+      <div className="d-tablewrap"><table className="d-table">
+        <thead><tr><th>Токен</th><th>Для чего</th><th>Сейчас в бренде {snapshot.brands.find((b) => b.id === brand)?.name}</th></tr></thead>
+        <tbody>{roles.map((s) => {
+          const v = s.values[brand]?.[sampleTheme].value ?? "";
+          return (
+            <tr key={s.name}>
+              <td><Link to={`/foundations/semantic?c=${c.name}`}><code>{s.cssVar}</code></Link>{own.includes(s.cssVar) ? <span className="d-tagmini">бренд</span> : null}</td>
+              <td>{s.description}</td>
+              <td>{s.group === "color" ? <span className="d-swatch d-swatch--sm" style={{ background: v }} /> : null} <code>{s.group === "font" ? v.split(",")[0] : v}</code></td>
+            </tr>
+          );
+        })}</tbody>
+      </table></div>
+      {scale.length ? <div className="d-tokens"><span className="d-muted">И общие шкалы:</span>{scale.map((t) => <span key={t} className="d-chip d-chip--mono">{t}</span>)}</div> : null}
+    </>
+  );
+}
+
 // ---------- в брендах ----------
 function InBrands({ c }: { c: Component }) {
-  const brandTokens = c.tokens.used.filter((t) => snapshot.brandDependentTokens.includes(t));
+  const live = c.name !== "Modal" && !c.examples.some((e) => e.trigger);
   return (
     <Section id="brands" title="В брендах" note="Правила у компонента одни на все бренды. Бренд может поменять вид (через свои токены) и слова внутри компонента.">
+      {live ? (
+        <div className="d-inbrands">
+          {snapshot.brands.map((b) => (
+            <figure key={b.id} className="d-inbrands__item">
+              <figcaption><Link to={`/brands/${b.id}`}>{b.name}</Link></figcaption>
+              <BrandScope brand={b.id} className="d-inbrands__stage"><LiveStatic c={c} /></BrandScope>
+            </figure>
+          ))}
+        </div>
+      ) : null}
       <div className="d-tablewrap"><table className="d-table">
         <thead><tr><th>Бренд</th><th>Что бренд меняет в виде</th><th>Слова и картинки бренда</th></tr></thead>
         <tbody>
           {snapshot.brands.map((b) => (
             <tr key={b.id}>
               <td><Link to={`/brands/${b.id}`}>{b.name}</Link></td>
-              <td>{brandTokens.length ? brandTokens.map((t) => <code key={t} className="d-inline-code">{t}</code>) : <span className="d-muted">ничего — вид общий</span>}</td>
+              <td><BrandTokens c={c} roles={b.roles} /></td>
               <td>{c.strings.length ? c.strings.map((k) => {
                 const own = b.strings.find((s) => s.key === k);
                 return <div key={k}><code>{k}</code>: «{own?.value ?? snapshot.baseStrings[k]}»{own ? <Badge tone="good">бренда</Badge> : <span className="d-muted"> базовое</span>}</div>;
@@ -331,11 +366,15 @@ function InBrands({ c }: { c: Component }) {
               {c.props.some((p) => p.name === "illustration") ? <div>картинки: {b.illustrations.filter((x) => x.file).length} из {b.illustrations.length} мест <Link to="/foundations/illustrations">смотреть</Link></div> : null}</td>
             </tr>
           ))}
-          <tr className="d-row--off"><td>Следующий бренд</td><td colSpan={2}>появится строкой, когда бренд будет заведён</td></tr>
         </tbody>
       </table></div>
     </Section>
   );
+}
+
+function BrandTokens({ c, roles }: { c: Component; roles: string[] }) {
+  const mine = c.tokens.used.filter((t) => roles.includes(t));
+  return mine.length ? <>{mine.map((t) => <code key={t} className="d-inline-code">{t}</code>)}</> : <span className="d-muted">ничего — вид общий</span>;
 }
 
 // ---------- изменения ----------

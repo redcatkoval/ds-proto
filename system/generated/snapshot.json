@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-24",
+  "generated": "2026-12-28",
   "about": "Снимок системы. Собран tools/snapshot/build.mjs из кода; руками не правится. Источник для витрины и для агента.",
   "totals": {
     "components": 33,
@@ -10,8 +10,8 @@
     },
     "contracts": 28,
     "screens": 7,
-    "semanticTokens": 65,
-    "brands": 1,
+    "semanticTokens": 80,
+    "brands": 3,
     "tokenViolations": 2,
     "openApi": [
       "DropdownInput",
@@ -19,7 +19,7 @@
     ]
   },
   "lint": {
-    "date": "2026-10-24",
+    "date": "2026-12-28",
     "fresh": 0,
     "frozen": 0,
     "excepted": 0,
@@ -1016,20 +1016,28 @@
           "--color-control-primary-hover",
           "--color-control-primary-press",
           "--color-control-primary-rest",
+          "--color-control-primary-rest-end",
           "--color-control-secondary-hover",
           "--color-control-secondary-press",
           "--color-control-secondary-rest",
-          "--color-stroke-medium",
+          "--color-control-secondary-stroke",
+          "--color-control-secondary-stroke-hover",
+          "--color-control-secondary-text",
+          "--color-control-secondary-text-hover",
           "--color-text-disabled",
           "--color-text-medium",
           "--color-text-on-accent",
+          "--color-text-on-accent-press",
+          "--color-text-on-danger",
           "--color-text-strong",
           "--font-size-13",
-          "--font-size-14",
           "--font-text",
           "--font-weight-medium",
           "--radius-control",
           "--shadow-raised",
+          "--size-control-md",
+          "--size-control-sm",
+          "--size-control-text",
           "--space-12",
           "--space-16",
           "--space-6"
@@ -1924,11 +1932,12 @@
       },
       "tokens": {
         "used": [
-          "--color-stroke-medium",
-          "--color-surface-raised",
+          "--color-field-rest",
+          "--color-field-stroke",
           "--color-text-strong",
           "--font-size-14",
-          "--radius-control",
+          "--radius-field",
+          "--size-field",
           "--space-12"
         ],
         "violations": []
@@ -3289,12 +3298,14 @@
           "--color-control-ghost-hover",
           "--color-control-secondary-hover",
           "--color-control-secondary-rest",
-          "--color-stroke-medium",
+          "--color-control-secondary-stroke",
           "--color-text-disabled",
           "--color-text-medium",
           "--color-text-strong",
           "--radius-control",
-          "--shadow-raised"
+          "--shadow-raised",
+          "--size-control-md",
+          "--size-control-sm"
         ],
         "violations": []
       },
@@ -5219,13 +5230,14 @@
       "tokens": {
         "used": [
           "--color-accent-soft",
+          "--color-field-rest",
+          "--color-field-stroke",
           "--color-stroke-focus",
-          "--color-stroke-medium",
-          "--color-surface-raised",
           "--color-text-soft",
           "--color-text-strong",
           "--font-size-14",
-          "--radius-control",
+          "--radius-field",
+          "--size-field",
           "--space-12",
           "--space-2",
           "--space-8"
@@ -5511,16 +5523,17 @@
         "used": [
           "--color-accent-soft",
           "--color-background-muted",
+          "--color-field-rest",
+          "--color-field-stroke",
           "--color-stroke-danger",
           "--color-stroke-focus",
-          "--color-stroke-medium",
           "--color-stroke-strong",
-          "--color-surface-raised",
           "--color-text-disabled",
           "--color-text-soft",
           "--color-text-strong",
           "--font-size-14",
-          "--radius-control",
+          "--radius-field",
+          "--size-field",
           "--space-12"
         ],
         "violations": []
@@ -6457,8 +6470,8 @@
           "--color-text-medium",
           "--font-size-12",
           "--font-weight-medium",
+          "--radius-badge",
           "--radius-pill",
-          "--radius-small",
           "--space-6",
           "--space-8"
         ],
@@ -7197,7 +7210,7 @@
           "--color-tag-red-text",
           "--font-size-12",
           "--font-weight-medium",
-          "--radius-small",
+          "--radius-badge",
           "--space-8"
         ],
         "violations": []
@@ -7835,17 +7848,18 @@
         "used": [
           "--color-accent-soft",
           "--color-background-muted",
+          "--color-field-rest",
+          "--color-field-stroke",
           "--color-stroke-danger",
           "--color-stroke-focus",
-          "--color-stroke-medium",
           "--color-stroke-strong",
-          "--color-surface-raised",
           "--color-text-disabled",
           "--color-text-soft",
           "--color-text-strong",
           "--font-size-14",
-          "--radius-control",
+          "--radius-field",
           "--radius-surface",
+          "--size-field",
           "--space-12",
           "--space-6"
         ],
@@ -8712,22 +8726,62 @@
     }
   ],
   "brandDependentTokens": [
+    "--color-background-base",
+    "--color-background-subtle",
+    "--color-background-muted",
+    "--color-surface-raised",
+    "--color-surface-sunken",
+    "--color-text-strong",
+    "--color-text-medium",
+    "--color-text-soft",
+    "--color-text-disabled",
+    "--color-text-on-accent",
+    "--color-text-on-accent-press",
+    "--color-text-on-danger",
     "--color-text-accent",
+    "--color-text-danger",
+    "--color-stroke-soft",
+    "--color-stroke-medium",
+    "--color-stroke-strong",
     "--color-stroke-focus",
+    "--color-stroke-danger",
     "--color-control-primary-rest",
+    "--color-control-primary-rest-end",
     "--color-control-primary-hover",
     "--color-control-primary-press",
+    "--color-control-secondary-rest",
+    "--color-control-secondary-hover",
+    "--color-control-secondary-press",
+    "--color-control-secondary-text",
+    "--color-control-secondary-text-hover",
+    "--color-control-secondary-stroke",
+    "--color-control-secondary-stroke-hover",
+    "--color-control-ghost-hover",
+    "--color-control-ghost-press",
+    "--color-control-danger-rest",
+    "--color-control-danger-hover",
     "--color-control-selected",
     "--color-control-checked",
+    "--color-field-rest",
+    "--color-field-stroke",
     "--color-accent-soft",
     "--color-accent-medium",
     "--color-accent-solid",
     "--color-accent-text",
+    "--color-tag-grey-bg",
+    "--color-tag-grey-text",
     "--color-tag-accent-bg",
     "--color-tag-accent-text",
     "--radius-control",
+    "--radius-field",
     "--radius-surface",
-    "--font-display"
+    "--radius-badge",
+    "--font-display",
+    "--font-text",
+    "--size-control-md",
+    "--size-control-text",
+    "--size-field",
+    "--shadow-raised"
   ],
   "baseStrings": {
     "spinner.label": "Loading",
@@ -8757,6 +8811,617 @@
     "load-failed": "Данные не загрузились"
   },
   "brands": [
+    {
+      "id": "alpa",
+      "name": "Alpa",
+      "illustrations": [
+        {
+          "slot": "empty-orders",
+          "file": null,
+          "usedIn": []
+        },
+        {
+          "slot": "empty-products",
+          "file": null,
+          "usedIn": []
+        },
+        {
+          "slot": "empty-stock",
+          "file": null,
+          "usedIn": [
+            "apps/crm/src/screens/InventoryScreen.tsx"
+          ]
+        },
+        {
+          "slot": "no-results",
+          "file": null,
+          "usedIn": [
+            "apps/crm/src/screens/CustomersScreen.tsx",
+            "apps/crm/src/screens/OrdersScreen.tsx",
+            "apps/crm/src/screens/ProductsScreen.tsx"
+          ]
+        },
+        {
+          "slot": "no-images",
+          "file": null,
+          "usedIn": [
+            "apps/crm/src/screens/ProductScreen.tsx"
+          ]
+        },
+        {
+          "slot": "welcome",
+          "file": null,
+          "usedIn": []
+        },
+        {
+          "slot": "all-set",
+          "file": null,
+          "usedIn": []
+        },
+        {
+          "slot": "load-failed",
+          "file": null,
+          "usedIn": []
+        }
+      ],
+      "status": "trial",
+      "tagline": "Тёмный бренд, жёлтый градиент",
+      "about": "Проба: проверяем самый непохожий случай — тёмная тема, градиент на кнопке и тёмный текст на акценте. Тон голоса, словарь и картинки ещё не заведены.",
+      "audience": "Не описана",
+      "language": "не выбран",
+      "products": [],
+      "docs": [],
+      "strings": [],
+      "tokenOverrides": [
+        {
+          "key": "accent",
+          "value": "{ramp.yellow}"
+        },
+        {
+          "key": "neutral",
+          "value": "{ramp.night}"
+        },
+        {
+          "key": "background.subtle",
+          "value": "{neutral.1}"
+        },
+        {
+          "key": "background.muted",
+          "value": "{neutral.4}"
+        },
+        {
+          "key": "surface.raised",
+          "value": "{palette.card}"
+        },
+        {
+          "key": "focus",
+          "value": "{palette.yellow}"
+        },
+        {
+          "key": "primary.from",
+          "value": "{palette.amber-start}"
+        },
+        {
+          "key": "primary.to",
+          "value": "{palette.lemon-end}"
+        },
+        {
+          "key": "primary.hover",
+          "value": "{palette.yellow-hover}"
+        },
+        {
+          "key": "primary.press",
+          "value": "{palette.lemon-end}"
+        },
+        {
+          "key": "primary.text",
+          "value": "{palette.night}"
+        },
+        {
+          "key": "secondary.fill",
+          "value": "{palette.glass}"
+        },
+        {
+          "key": "secondary.hover",
+          "value": "{palette.glass-hover}"
+        },
+        {
+          "key": "secondary.press",
+          "value": "{palette.glass-press}"
+        },
+        {
+          "key": "secondary.text",
+          "value": "{color.white}"
+        },
+        {
+          "key": "secondary.stroke",
+          "value": "{palette.yellow}"
+        },
+        {
+          "key": "secondary.stroke-hover",
+          "value": "{palette.lemon-end}"
+        },
+        {
+          "key": "ghost.hover",
+          "value": "{palette.glass}"
+        },
+        {
+          "key": "ghost.press",
+          "value": "{palette.glass-hover}"
+        },
+        {
+          "key": "field.fill",
+          "value": "{palette.field}"
+        },
+        {
+          "key": "field.stroke",
+          "value": "{palette.clear}"
+        },
+        {
+          "key": "danger.fill",
+          "value": "{palette.error}"
+        },
+        {
+          "key": "danger.hover",
+          "value": "{palette.error-hover}"
+        },
+        {
+          "key": "danger.text",
+          "value": "{color.black}"
+        },
+        {
+          "key": "danger.message",
+          "value": "{palette.error}"
+        },
+        {
+          "key": "danger.stroke",
+          "value": "{palette.error}"
+        },
+        {
+          "key": "badge.fill",
+          "value": "{palette.yellow}"
+        },
+        {
+          "key": "badge.text",
+          "value": "{palette.night}"
+        },
+        {
+          "key": "radius.control",
+          "value": "{radius.8}"
+        },
+        {
+          "key": "radius.field",
+          "value": "{radius.16}"
+        },
+        {
+          "key": "radius.surface",
+          "value": "{radius.16}"
+        },
+        {
+          "key": "radius.badge",
+          "value": "{radius.8}"
+        },
+        {
+          "key": "size.control-md",
+          "value": "{size.48}"
+        },
+        {
+          "key": "size.control-text",
+          "value": "{font.size.18}"
+        },
+        {
+          "key": "size.field",
+          "value": "{size.56}"
+        },
+        {
+          "key": "font.display",
+          "value": "{font.family.rubik}"
+        },
+        {
+          "key": "font.text",
+          "value": "{font.family.rubik}"
+        },
+        {
+          "key": "shadow.raised",
+          "value": "none"
+        }
+      ],
+      "roles": [
+        "--color-background-base",
+        "--color-background-subtle",
+        "--color-background-muted",
+        "--color-surface-raised",
+        "--color-surface-sunken",
+        "--color-text-strong",
+        "--color-text-medium",
+        "--color-text-soft",
+        "--color-text-disabled",
+        "--color-text-on-accent",
+        "--color-text-on-accent-press",
+        "--color-text-on-danger",
+        "--color-text-accent",
+        "--color-text-danger",
+        "--color-stroke-soft",
+        "--color-stroke-medium",
+        "--color-stroke-strong",
+        "--color-stroke-focus",
+        "--color-stroke-danger",
+        "--color-control-primary-rest",
+        "--color-control-primary-rest-end",
+        "--color-control-primary-hover",
+        "--color-control-primary-press",
+        "--color-control-secondary-rest",
+        "--color-control-secondary-hover",
+        "--color-control-secondary-press",
+        "--color-control-secondary-text",
+        "--color-control-secondary-text-hover",
+        "--color-control-secondary-stroke",
+        "--color-control-secondary-stroke-hover",
+        "--color-control-ghost-hover",
+        "--color-control-ghost-press",
+        "--color-control-danger-rest",
+        "--color-control-danger-hover",
+        "--color-control-selected",
+        "--color-control-checked",
+        "--color-field-rest",
+        "--color-field-stroke",
+        "--color-accent-soft",
+        "--color-accent-medium",
+        "--color-accent-solid",
+        "--color-accent-text",
+        "--color-tag-grey-bg",
+        "--color-tag-grey-text",
+        "--color-tag-accent-bg",
+        "--color-tag-accent-text",
+        "--radius-control",
+        "--radius-field",
+        "--radius-surface",
+        "--radius-badge",
+        "--font-display",
+        "--font-text",
+        "--size-control-md",
+        "--size-control-text",
+        "--size-field",
+        "--shadow-raised"
+      ],
+      "affected": [
+        "Avatar",
+        "BottomNavigation",
+        "Breadcrumbs",
+        "Button",
+        "Checkbox",
+        "DataTable",
+        "DropdownInput",
+        "DropdownMenu",
+        "EmptyState",
+        "ErrorMessage",
+        "FilterChip",
+        "IconButton",
+        "Label",
+        "ListItem",
+        "MiniCard",
+        "Modal",
+        "NavigationItem",
+        "Panel",
+        "RecordList",
+        "SearchInput",
+        "Select",
+        "SideNavigation",
+        "Spinner",
+        "StatusBadge",
+        "Switch",
+        "Tabs",
+        "Tag",
+        "TextInput",
+        "Toast",
+        "Toggle",
+        "TopNavigation"
+      ],
+      "problems": []
+    },
+    {
+      "id": "king",
+      "name": "King",
+      "illustrations": [
+        {
+          "slot": "empty-orders",
+          "file": null,
+          "usedIn": []
+        },
+        {
+          "slot": "empty-products",
+          "file": null,
+          "usedIn": []
+        },
+        {
+          "slot": "empty-stock",
+          "file": null,
+          "usedIn": [
+            "apps/crm/src/screens/InventoryScreen.tsx"
+          ]
+        },
+        {
+          "slot": "no-results",
+          "file": null,
+          "usedIn": [
+            "apps/crm/src/screens/CustomersScreen.tsx",
+            "apps/crm/src/screens/OrdersScreen.tsx",
+            "apps/crm/src/screens/ProductsScreen.tsx"
+          ]
+        },
+        {
+          "slot": "no-images",
+          "file": null,
+          "usedIn": [
+            "apps/crm/src/screens/ProductScreen.tsx"
+          ]
+        },
+        {
+          "slot": "welcome",
+          "file": null,
+          "usedIn": []
+        },
+        {
+          "slot": "all-set",
+          "file": null,
+          "usedIn": []
+        },
+        {
+          "slot": "load-failed",
+          "file": null,
+          "usedIn": []
+        }
+      ],
+      "status": "trial",
+      "tagline": "Светлый бренд, ровный фиолетовый",
+      "about": "Проба: проверяем, что второй бренд заводится одними значениями, без правки компонентов. Тон голоса, словарь и картинки ещё не заведены.",
+      "audience": "Не описана",
+      "language": "не выбран",
+      "products": [],
+      "docs": [],
+      "strings": [],
+      "tokenOverrides": [
+        {
+          "key": "accent",
+          "value": "{ramp.violet}"
+        },
+        {
+          "key": "neutral",
+          "value": "{ramp.zinc}"
+        },
+        {
+          "key": "background.subtle",
+          "value": "{neutral.1}"
+        },
+        {
+          "key": "focus",
+          "value": "{palette.violet}"
+        },
+        {
+          "key": "primary.from",
+          "value": "{palette.violet}"
+        },
+        {
+          "key": "primary.hover",
+          "value": "{palette.violet-deep}"
+        },
+        {
+          "key": "primary.press",
+          "value": "{palette.violet-bright}"
+        },
+        {
+          "key": "primary.text",
+          "value": "{color.white}"
+        },
+        {
+          "key": "primary.text-press",
+          "value": "{palette.violet-pale}"
+        },
+        {
+          "key": "secondary.fill",
+          "value": "{color.white}"
+        },
+        {
+          "key": "secondary.hover",
+          "value": "{color.white}"
+        },
+        {
+          "key": "secondary.press",
+          "value": "{palette.violet-pale}"
+        },
+        {
+          "key": "secondary.text",
+          "value": "{palette.violet}"
+        },
+        {
+          "key": "secondary.text-hover",
+          "value": "{palette.violet-deep}"
+        },
+        {
+          "key": "secondary.stroke",
+          "value": "{palette.violet-line}"
+        },
+        {
+          "key": "secondary.stroke-hover",
+          "value": "{palette.violet-deep-line}"
+        },
+        {
+          "key": "ghost.hover",
+          "value": "{palette.ghost-hover}"
+        },
+        {
+          "key": "ghost.press",
+          "value": "{palette.ghost-press}"
+        },
+        {
+          "key": "field.fill",
+          "value": "{color.white}"
+        },
+        {
+          "key": "field.stroke",
+          "value": "{palette.violet-line}"
+        },
+        {
+          "key": "danger.fill",
+          "value": "{palette.error}"
+        },
+        {
+          "key": "danger.hover",
+          "value": "{palette.error-hover}"
+        },
+        {
+          "key": "danger.text",
+          "value": "{color.white}"
+        },
+        {
+          "key": "danger.message",
+          "value": "{palette.error}"
+        },
+        {
+          "key": "danger.stroke",
+          "value": "{palette.error}"
+        },
+        {
+          "key": "badge.fill",
+          "value": "{palette.badge}"
+        },
+        {
+          "key": "badge.text",
+          "value": "{neutral.12}"
+        },
+        {
+          "key": "radius.control",
+          "value": "{radius.12}"
+        },
+        {
+          "key": "radius.field",
+          "value": "{radius.12}"
+        },
+        {
+          "key": "radius.surface",
+          "value": "{radius.16}"
+        },
+        {
+          "key": "radius.badge",
+          "value": "{radius.8}"
+        },
+        {
+          "key": "size.control-md",
+          "value": "{size.48}"
+        },
+        {
+          "key": "size.control-text",
+          "value": "{font.size.18}"
+        },
+        {
+          "key": "size.field",
+          "value": "{size.56}"
+        },
+        {
+          "key": "font.display",
+          "value": "{font.family.poppins}"
+        },
+        {
+          "key": "font.text",
+          "value": "{font.family.poppins}"
+        },
+        {
+          "key": "shadow.raised",
+          "value": "none"
+        }
+      ],
+      "roles": [
+        "--color-background-base",
+        "--color-background-subtle",
+        "--color-background-muted",
+        "--color-surface-sunken",
+        "--color-text-strong",
+        "--color-text-medium",
+        "--color-text-soft",
+        "--color-text-disabled",
+        "--color-text-on-accent",
+        "--color-text-on-accent-press",
+        "--color-text-on-danger",
+        "--color-text-accent",
+        "--color-text-danger",
+        "--color-stroke-soft",
+        "--color-stroke-medium",
+        "--color-stroke-strong",
+        "--color-stroke-focus",
+        "--color-stroke-danger",
+        "--color-control-primary-rest",
+        "--color-control-primary-rest-end",
+        "--color-control-primary-hover",
+        "--color-control-primary-press",
+        "--color-control-secondary-rest",
+        "--color-control-secondary-hover",
+        "--color-control-secondary-press",
+        "--color-control-secondary-text",
+        "--color-control-secondary-text-hover",
+        "--color-control-secondary-stroke",
+        "--color-control-secondary-stroke-hover",
+        "--color-control-ghost-hover",
+        "--color-control-ghost-press",
+        "--color-control-danger-rest",
+        "--color-control-danger-hover",
+        "--color-control-selected",
+        "--color-control-checked",
+        "--color-field-rest",
+        "--color-field-stroke",
+        "--color-accent-soft",
+        "--color-accent-medium",
+        "--color-accent-solid",
+        "--color-accent-text",
+        "--color-tag-grey-bg",
+        "--color-tag-grey-text",
+        "--color-tag-accent-bg",
+        "--color-tag-accent-text",
+        "--radius-control",
+        "--radius-field",
+        "--radius-surface",
+        "--radius-badge",
+        "--font-display",
+        "--font-text",
+        "--size-control-md",
+        "--size-control-text",
+        "--size-field",
+        "--shadow-raised"
+      ],
+      "affected": [
+        "Avatar",
+        "BottomNavigation",
+        "Breadcrumbs",
+        "Button",
+        "Checkbox",
+        "DataTable",
+        "DropdownInput",
+        "DropdownMenu",
+        "EmptyState",
+        "ErrorMessage",
+        "FilterChip",
+        "IconButton",
+        "Label",
+        "ListItem",
+        "MiniCard",
+        "Modal",
+        "NavigationItem",
+        "Panel",
+        "RecordList",
+        "SearchInput",
+        "Select",
+        "SideNavigation",
+        "Spinner",
+        "StatusBadge",
+        "Switch",
+        "Tabs",
+        "Tag",
+        "TextInput",
+        "Toast",
+        "Toggle",
+        "TopNavigation"
+      ],
+      "problems": []
+    },
     {
       "id": "merrow",
       "name": "Merrow",
@@ -8887,6 +9552,26 @@
           "key": "radius.surface",
           "value": "{radius.10}"
         }
+      ],
+      "roles": [
+        "--color-text-accent",
+        "--color-stroke-focus",
+        "--color-control-primary-rest",
+        "--color-control-primary-rest-end",
+        "--color-control-primary-hover",
+        "--color-control-primary-press",
+        "--color-control-selected",
+        "--color-control-checked",
+        "--color-accent-soft",
+        "--color-accent-medium",
+        "--color-accent-solid",
+        "--color-accent-text",
+        "--color-tag-accent-bg",
+        "--color-tag-accent-text",
+        "--radius-control",
+        "--radius-field",
+        "--radius-surface",
+        "--font-display"
       ],
       "affected": [
         "Avatar",
@@ -9395,18 +10080,14 @@
     "--color-surface-raised": [
       "BottomNavigation",
       "Checkbox",
-      "DropdownInput",
       "DropdownMenu",
       "FilterChip",
       "MiniCard",
       "Modal",
       "Panel",
       "RecordList",
-      "SearchInput",
-      "Select",
       "StatusBadge",
       "Switch",
-      "TextInput",
       "Toast",
       "Toggle",
       "TopNavigation"
@@ -9489,9 +10170,7 @@
       "Breadcrumbs",
       "Checkbox",
       "DropdownMenu",
-      "ListItem",
-      "StatusBadge",
-      "Tag"
+      "ListItem"
     ],
     "--space-4": [
       "Breadcrumbs",
@@ -9534,6 +10213,9 @@
     "--color-control-primary-rest": [
       "Button"
     ],
+    "--color-control-primary-rest-end": [
+      "Button"
+    ],
     "--color-control-secondary-hover": [
       "Button",
       "IconButton"
@@ -9545,15 +10227,18 @@
       "Button",
       "IconButton"
     ],
-    "--color-stroke-medium": [
+    "--color-control-secondary-stroke": [
       "Button",
-      "DropdownInput",
-      "FilterChip",
-      "IconButton",
-      "SearchInput",
-      "Select",
-      "Switch",
-      "TextInput"
+      "IconButton"
+    ],
+    "--color-control-secondary-stroke-hover": [
+      "Button"
+    ],
+    "--color-control-secondary-text": [
+      "Button"
+    ],
+    "--color-control-secondary-text-hover": [
+      "Button"
     ],
     "--color-text-disabled": [
       "Button",
@@ -9580,32 +10265,19 @@
       "Checkbox",
       "NavigationItem"
     ],
-    "--font-size-14": [
-      "Button",
-      "Checkbox",
-      "DropdownInput",
-      "DropdownMenu",
-      "EmptyState",
-      "NavigationItem",
-      "RecordList",
-      "SearchInput",
-      "Select",
-      "Switch",
-      "Tabs",
-      "TextInput",
-      "Toast"
+    "--color-text-on-accent-press": [
+      "Button"
+    ],
+    "--color-text-on-danger": [
+      "Button"
     ],
     "--font-text": [
       "Button"
     ],
     "--radius-control": [
       "Button",
-      "DropdownInput",
       "IconButton",
       "NavigationItem",
-      "SearchInput",
-      "Select",
-      "TextInput",
       "Toggle"
     ],
     "--shadow-raised": [
@@ -9616,6 +10288,17 @@
       "RecordList",
       "Switch",
       "Toggle"
+    ],
+    "--size-control-md": [
+      "Button",
+      "IconButton"
+    ],
+    "--size-control-sm": [
+      "Button",
+      "IconButton"
+    ],
+    "--size-control-text": [
+      "Button"
     ],
     "--space-12": [
       "Button",
@@ -9678,9 +10361,47 @@
       "StatusBadge",
       "TextInput"
     ],
+    "--font-size-14": [
+      "Checkbox",
+      "DropdownInput",
+      "DropdownMenu",
+      "EmptyState",
+      "NavigationItem",
+      "RecordList",
+      "SearchInput",
+      "Select",
+      "Switch",
+      "Tabs",
+      "TextInput",
+      "Toast"
+    ],
     "--color-background-subtle": [
       "DataTable",
       "SideNavigation"
+    ],
+    "--color-field-rest": [
+      "DropdownInput",
+      "SearchInput",
+      "Select",
+      "TextInput"
+    ],
+    "--color-field-stroke": [
+      "DropdownInput",
+      "SearchInput",
+      "Select",
+      "TextInput"
+    ],
+    "--radius-field": [
+      "DropdownInput",
+      "SearchInput",
+      "Select",
+      "TextInput"
+    ],
+    "--size-field": [
+      "DropdownInput",
+      "SearchInput",
+      "Select",
+      "TextInput"
     ],
     "--color-text-danger": [
       "DropdownMenu",
@@ -9723,6 +10444,10 @@
       "FilterChip",
       "NavigationItem"
     ],
+    "--color-stroke-medium": [
+      "FilterChip",
+      "Switch"
+    ],
     "--color-text-accent": [
       "FilterChip",
       "ListItem",
@@ -9762,6 +10487,10 @@
     ],
     "--color-feedback-warning-solid": [
       "StatusBadge"
+    ],
+    "--radius-badge": [
+      "StatusBadge",
+      "Tag"
     ],
     "--color-tag-accent-bg": [
       "Tag"
@@ -9830,6 +10559,91 @@
     }
   ],
   "history": [
+    {
+      "date": "2026-12-28",
+      "changes": [
+        {
+          "component": "Button",
+          "what": "Берёт другие токены — может выглядеть иначе",
+          "type": "Вид",
+          "grade": {
+            "figma": "minor",
+            "code": "minor"
+          },
+          "detail": null
+        },
+        {
+          "component": "DropdownInput",
+          "what": "Берёт другие токены — может выглядеть иначе",
+          "type": "Вид",
+          "grade": {
+            "figma": "minor",
+            "code": "minor"
+          },
+          "detail": null
+        },
+        {
+          "component": "IconButton",
+          "what": "Берёт другие токены — может выглядеть иначе",
+          "type": "Вид",
+          "grade": {
+            "figma": "minor",
+            "code": "minor"
+          },
+          "detail": null
+        },
+        {
+          "component": "SearchInput",
+          "what": "Берёт другие токены — может выглядеть иначе",
+          "type": "Вид",
+          "grade": {
+            "figma": "minor",
+            "code": "minor"
+          },
+          "detail": null
+        },
+        {
+          "component": "Select",
+          "what": "Берёт другие токены — может выглядеть иначе",
+          "type": "Вид",
+          "grade": {
+            "figma": "minor",
+            "code": "minor"
+          },
+          "detail": null
+        },
+        {
+          "component": "StatusBadge",
+          "what": "Берёт другие токены — может выглядеть иначе",
+          "type": "Вид",
+          "grade": {
+            "figma": "minor",
+            "code": "minor"
+          },
+          "detail": null
+        },
+        {
+          "component": "Tag",
+          "what": "Берёт другие токены — может выглядеть иначе",
+          "type": "Вид",
+          "grade": {
+            "figma": "minor",
+            "code": "minor"
+          },
+          "detail": null
+        },
+        {
+          "component": "TextInput",
+          "what": "Берёт другие токены — может выглядеть иначе",
+          "type": "Вид",
+          "grade": {
+            "figma": "minor",
+            "code": "minor"
+          },
+          "detail": null
+        }
+      ]
+    },
     {
       "date": "2026-10-24",
       "changes": [

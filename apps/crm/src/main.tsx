@@ -3,14 +3,21 @@ import { createRoot } from "react-dom/client";
 import { HashRouter, Navigate, Route, Routes } from "react-router-dom";
 import "@fontsource-variable/inter";
 import "@fontsource-variable/inter-tight";
+import "@fontsource-variable/rubik";
+import "@fontsource/poppins/400.css";
+import "@fontsource/poppins/500.css";
+import "@fontsource/poppins/600.css";
 import "@ds/ui/styles.css";
 import { DSProvider } from "@ds/ui";
 import product from "../product.json";
 
-// Бренд — тот, что указан в product.json: его токены, формулировки и иллюстрации
-type Brand = { id: string; name: string; strings?: Record<string, string> };
+// Бренд — тот, что указан в product.json: его токены, формулировки и иллюстрации.
+// ?brand=<id> — только предпросмотр: посмотреть те же экраны в другом бренде.
+type Brand = { id: string; name: string; themes?: string[]; strings?: Record<string, string> };
 const brands = import.meta.glob("../../../system/brands/*/brand.json", { eager: true, import: "default" }) as Record<string, Brand>;
-const brandDir = `../../../system/brands/${product.brand}/`;
+const asked = new URLSearchParams(location.search).get("brand");
+const brandId = asked && brands[`../../../system/brands/${asked}/brand.json`] ? asked : product.brand;
+const brandDir = `../../../system/brands/${brandId}/`;
 const brand = brands[`${brandDir}brand.json`];
 if (!brand) throw new Error(`Бренда «${product.brand}» из product.json нет: system/brands/${product.brand}/brand.json не найден`);
 
@@ -45,7 +52,7 @@ createRoot(document.getElementById("root")!).render(
           <Route path="/settings" element={<SettingsScreen />} />
           <Route path="*" element={<Navigate to="/orders" replace />} />
         </Routes>
-        <PreviewBar brand={brand.name} />
+        <PreviewBar brand={brand.id} brands={Object.values(brands).map((b) => ({ id: b.id, name: b.name }))} themes={brand.themes ?? ["light", "dark"]} />
       </HashRouter>
     </DSProvider>
   </StrictMode>,

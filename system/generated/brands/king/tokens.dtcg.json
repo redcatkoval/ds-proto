@@ -1,0 +1,911 @@
+{
+  "$description": "Токены бренда King в формате DTCG. У бренда одна тема: светлая.",
+  "color": {
+    "background": {
+      "base": {
+        "$type": "color",
+        "$value": "#f8f7fa",
+        "$description": "Основной фон страницы. В компонентах пока не используется",
+        "$extensions": {
+          "ds-proto": {
+            "theme": "light",
+            "source": "{brand.background.base}"
+          }
+        }
+      },
+      "subtle": {
+        "$type": "color",
+        "$value": "#f8f7fa",
+        "$description": "Фон рабочей области под карточками и подсветка строки таблицы. Где стоит: DataTable, SideNavigation",
+        "$extensions": {
+          "ds-proto": {
+            "theme": "light",
+            "source": "{brand.background.subtle}"
+          }
+        }
+      },
+      "muted": {
+        "$type": "color",
+        "$value": "#eaeaed",
+        "$description": "Приглушённая подложка: недоступные кнопки и поля, дорожка переключателя, счётчик вкладки. Где стоит: Button, Checkbox, Select, Tabs, TextInput, Toggle",
+        "$extensions": {
+          "ds-proto": {
+            "theme": "light",
+            "source": "{brand.background.muted}"
+          }
+        }
+      },
+      "overlay": {
+        "$type": "color",
+        "$value": "rgba(17,17,19,0.48)",
+        "$description": "Затемнение страницы под открытым окном. Где стоит: Modal",
+        "$extensions": {
+          "ds-proto": {
+            "theme": "light",
+            "source": "rgba(17,17,19,0.48)"
+          }
+        }
+      }
+    },
+    "surface": {
+      "raised": {
+        "$type": "color",
+        "$value": "#ffffff",
+        "$description": "Поверхность, которая лежит над фоном: карточки, панели, меню, окна. Где стоит: BottomNavigation, Checkbox, DropdownMenu, FilterChip, MiniCard, Modal, Panel, RecordList, StatusBadge, Switch, Toast, Toggle, TopNavigation",
+        "$extensions": {
+          "ds-proto": {
+            "theme": "light",
+            "source": "{brand.surface.raised}"
+          }
+        }
+      },
+      "sunken": {
+        "$type": "color",
+        "$value": "#f5f4f7",
+        "$description": "Углублённая область внутри карточки. В компонентах пока не используется",
+        "$extensions": {
+          "ds-proto": {
+            "theme": "light",
+            "source": "{neutral.2}"
+          }
+        }
+      }
+    },
+    "text": {
+      "strong": {
+        "$type": "color",
+        "$value": "#18181b",
+        "$description": "Главный текст: заголовки, значения, подписи полей. Где стоит: Breadcrumbs, Button, Checkbox, DataTable, DropdownInput, DropdownMenu, EmptyState, FilterChip, IconButton, Label, ListItem, MiniCard, Modal, NavigationItem, Panel, SearchInput, Select, SideNavigation, Switch, Tabs, TextInput, Toast, Toggle, TopNavigation",
+        "$extensions": {
+          "ds-proto": {
+            "theme": "light",
+            "source": "{neutral.12}"
+          }
+        }
+      },
+      "medium": {
+        "$type": "color",
+        "$value": "#55555c",
+        "$description": "Второй по важности текст: пункты меню, тихие кнопки. Где стоит: Button, FilterChip, IconButton, MiniCard, NavigationItem, SideNavigation, StatusBadge, Tabs, Toggle",
+        "$extensions": {
+          "ds-proto": {
+            "theme": "light",
+            "source": "{neutral.11}"
+          }
+        }
+      },
+      "soft": {
+        "$type": "color",
+        "$value": "#71717a",
+        "$description": "Пояснения, подсказки, заголовки колонок, иконки в полях. Где стоит: Breadcrumbs, DataTable, DropdownMenu, EmptyState, FilterChip, Label, ListItem, MiniCard, Panel, SearchInput, Select, Tabs, TextInput",
+        "$extensions": {
+          "ds-proto": {
+            "theme": "light",
+            "source": "{neutral.10}"
+          }
+        }
+      },
+      "disabled": {
+        "$type": "color",
+        "$value": "#b0afb6",
+        "$description": "Текст того, что сейчас недоступно. Где стоит: Button, Checkbox, DropdownMenu, IconButton, Select, Switch, TextInput",
+        "$extensions": {
+          "ds-proto": {
+            "theme": "light",
+            "source": "{neutral.8}"
+          }
+        }
+      },
+      "on-accent": {
+        "$type": "color",
+        "$value": "#ffffff",
+        "$description": "Текст и иконки поверх главного цвета бренда. У яркого светлого бренда он тёмный. Где стоит: Button, Checkbox, NavigationItem",
+        "$extensions": {
+          "ds-proto": {
+            "theme": "light",
+            "source": "{brand.primary.text}"
+          }
+        }
+      },
+      "on-accent-press": {
+        "$type": "color",
+        "$value": "#e9eaff",
+        "$description": "Тот же текст в момент нажатия, когда заливка другая. Где стоит: Button",
+        "$extensions": {
+          "ds-proto": {
+            "theme": "light",
+            "source": "{brand.primary.text-press}"
+          }
+        }
+      },
+      "on-danger": {
+        "$type": "color",
+        "$value": "#ffffff",
+        "$description": "Текст на красной кнопке. Где стоит: Button",
+        "$extensions": {
+          "ds-proto": {
+            "theme": "light",
+            "source": "{brand.danger.text}"
+          }
+        }
+      },
+      "accent": {
+        "$type": "color",
+        "$value": "#5152f5",
+        "$description": "Текст в цвете бренда: активный пункт, выбранный фильтр, ссылка под курсором. Где стоит: FilterChip, ListItem, NavigationItem",
+        "$extensions": {
+          "ds-proto": {
+            "theme": "light",
+            "source": "{accent.11}"
+          }
+        }
+      },
+      "danger": {
+        "$type": "color",
+        "$value": "#db2f00",
+        "$description": "Текст ошибки и необратимого пункта меню. Где стоит: DropdownMenu, ErrorMessage",
+        "$extensions": {
+          "ds-proto": {
+            "theme": "light",
+            "source": "{brand.danger.message}"
+          }
+        }
+      },
+      "success": {
+        "$type": "color",
+        "$value": "#218358",
+        "$description": "Текст об успехе. В компонентах пока не используется",
+        "$extensions": {
+          "ds-proto": {
+            "theme": "light",
+            "source": "{green.11}"
+          }
+        }
+      },
+      "warning": {
+        "$type": "color",
+        "$value": "#ab6400",
+        "$description": "Текст предупреждения. В компонентах пока не используется",
+        "$extensions": {
+          "ds-proto": {
+            "theme": "light",
+            "source": "{amber.11}"
+          }
+        }
+      }
+    },
+    "stroke": {
+      "soft": {
+        "$type": "color",
+        "$value": "#e2e1e5",
+        "$description": "Тихие линии: разделители строк, границы шапок и подвалов. Где стоит: BottomNavigation, Checkbox, DataTable, DropdownMenu, ListItem, Modal, Panel, SideNavigation, Spinner, StatusBadge, Tabs, TopNavigation",
+        "$extensions": {
+          "ds-proto": {
+            "theme": "light",
+            "source": "{neutral.4}"
+          }
+        }
+      },
+      "medium": {
+        "$type": "color",
+        "$value": "#d1d1d5",
+        "$description": "Обычная рамка элемента. Где стоит: FilterChip, Switch",
+        "$extensions": {
+          "ds-proto": {
+            "theme": "light",
+            "source": "{neutral.6}"
+          }
+        }
+      },
+      "strong": {
+        "$type": "color",
+        "$value": "#b0afb6",
+        "$description": "Заметная рамка: флажок, поле под курсором. Где стоит: Checkbox, FilterChip, Select, StatusBadge, TextInput",
+        "$extensions": {
+          "ds-proto": {
+            "theme": "light",
+            "source": "{neutral.8}"
+          }
+        }
+      },
+      "focus": {
+        "$type": "color",
+        "$value": "#4a47ea",
+        "$description": "Рамка фокуса с клавиатуры и активного поля. Где стоит: Checkbox, DataTable, FilterChip, SearchInput, Select, Switch, TextInput",
+        "$extensions": {
+          "ds-proto": {
+            "theme": "light",
+            "source": "{brand.focus}"
+          }
+        }
+      },
+      "danger": {
+        "$type": "color",
+        "$value": "#db2f00",
+        "$description": "Рамка поля с ошибкой. Где стоит: Select, TextInput",
+        "$extensions": {
+          "ds-proto": {
+            "theme": "light",
+            "source": "{brand.danger.stroke}"
+          }
+        }
+      }
+    },
+    "control": {
+      "primary-rest": {
+        "$type": "color",
+        "$value": "#4a47ea",
+        "$description": "Заливка главной кнопки. Если у бренда градиент — его начало. Где стоит: Button",
+        "$extensions": {
+          "ds-proto": {
+            "theme": "light",
+            "source": "{brand.primary.from}"
+          }
+        }
+      },
+      "primary-rest-end": {
+        "$type": "color",
+        "$value": "#4a47ea",
+        "$description": "Конец градиента главной кнопки. Совпадает с началом — заливка ровная. Где стоит: Button",
+        "$extensions": {
+          "ds-proto": {
+            "theme": "light",
+            "source": "{brand.primary.to}"
+          }
+        }
+      },
+      "primary-hover": {
+        "$type": "color",
+        "$value": "#0000a0",
+        "$description": "Главная кнопка под курсором. Где стоит: Button",
+        "$extensions": {
+          "ds-proto": {
+            "theme": "light",
+            "source": "{brand.primary.hover}"
+          }
+        }
+      },
+      "primary-press": {
+        "$type": "color",
+        "$value": "#5050fe",
+        "$description": "Главная кнопка в момент нажатия. Где стоит: Button",
+        "$extensions": {
+          "ds-proto": {
+            "theme": "light",
+            "source": "{brand.primary.press}"
+          }
+        }
+      },
+      "secondary-rest": {
+        "$type": "color",
+        "$value": "#ffffff",
+        "$description": "Заливка второй кнопки. Где стоит: Button, IconButton",
+        "$extensions": {
+          "ds-proto": {
+            "theme": "light",
+            "source": "{brand.secondary.fill}"
+          }
+        }
+      },
+      "secondary-hover": {
+        "$type": "color",
+        "$value": "#ffffff",
+        "$description": "Вторая кнопка под курсором. Где стоит: Button, IconButton",
+        "$extensions": {
+          "ds-proto": {
+            "theme": "light",
+            "source": "{brand.secondary.hover}"
+          }
+        }
+      },
+      "secondary-press": {
+        "$type": "color",
+        "$value": "#e9eaff",
+        "$description": "Вторая кнопка в момент нажатия. Где стоит: Button",
+        "$extensions": {
+          "ds-proto": {
+            "theme": "light",
+            "source": "{brand.secondary.press}"
+          }
+        }
+      },
+      "secondary-text": {
+        "$type": "color",
+        "$value": "#4a47ea",
+        "$description": "Текст второй кнопки. Где стоит: Button",
+        "$extensions": {
+          "ds-proto": {
+            "theme": "light",
+            "source": "{brand.secondary.text}"
+          }
+        }
+      },
+      "secondary-text-hover": {
+        "$type": "color",
+        "$value": "#0000a0",
+        "$description": "Текст второй кнопки под курсором. Где стоит: Button",
+        "$extensions": {
+          "ds-proto": {
+            "theme": "light",
+            "source": "{brand.secondary.text-hover}"
+          }
+        }
+      },
+      "secondary-stroke": {
+        "$type": "color",
+        "$value": "#5050fe66",
+        "$description": "Обводка второй кнопки. Где стоит: Button, IconButton",
+        "$extensions": {
+          "ds-proto": {
+            "theme": "light",
+            "source": "{brand.secondary.stroke}"
+          }
+        }
+      },
+      "secondary-stroke-hover": {
+        "$type": "color",
+        "$value": "#0000a066",
+        "$description": "Обводка второй кнопки под курсором. Где стоит: Button",
+        "$extensions": {
+          "ds-proto": {
+            "theme": "light",
+            "source": "{brand.secondary.stroke-hover}"
+          }
+        }
+      },
+      "ghost-hover": {
+        "$type": "color",
+        "$value": "#d4d4d866",
+        "$description": "Подложка тихой кнопки и пункта меню под курсором. Где стоит: Button, DropdownMenu, IconButton, NavigationItem",
+        "$extensions": {
+          "ds-proto": {
+            "theme": "light",
+            "source": "{brand.ghost.hover}"
+          }
+        }
+      },
+      "ghost-press": {
+        "$type": "color",
+        "$value": "#a1a1aa66",
+        "$description": "Подложка тихой кнопки в момент нажатия. Где стоит: Button",
+        "$extensions": {
+          "ds-proto": {
+            "theme": "light",
+            "source": "{brand.ghost.press}"
+          }
+        }
+      },
+      "danger-rest": {
+        "$type": "color",
+        "$value": "#db2f00",
+        "$description": "Заливка кнопки необратимого действия. Где стоит: Button",
+        "$extensions": {
+          "ds-proto": {
+            "theme": "light",
+            "source": "{brand.danger.fill}"
+          }
+        }
+      },
+      "danger-hover": {
+        "$type": "color",
+        "$value": "#db2f00cc",
+        "$description": "Кнопка необратимого действия под курсором. Где стоит: Button",
+        "$extensions": {
+          "ds-proto": {
+            "theme": "light",
+            "source": "{brand.danger.hover}"
+          }
+        }
+      },
+      "selected": {
+        "$type": "color",
+        "$value": "#eef1ff",
+        "$description": "Подложка выбранного: активный пункт навигации, включённый фильтр. Где стоит: FilterChip, NavigationItem",
+        "$extensions": {
+          "ds-proto": {
+            "theme": "light",
+            "source": "{accent.3}"
+          }
+        }
+      },
+      "checked": {
+        "$type": "color",
+        "$value": "#4a47ea",
+        "$description": "Заливка включённого флажка и тумблера. Где стоит: Checkbox, Switch",
+        "$extensions": {
+          "ds-proto": {
+            "theme": "light",
+            "source": "{accent.9}"
+          }
+        }
+      }
+    },
+    "field": {
+      "rest": {
+        "$type": "color",
+        "$value": "#ffffff",
+        "$description": "Фон поля ввода и списка. Где стоит: DropdownInput, SearchInput, Select, TextInput",
+        "$extensions": {
+          "ds-proto": {
+            "theme": "light",
+            "source": "{brand.field.fill}"
+          }
+        }
+      },
+      "stroke": {
+        "$type": "color",
+        "$value": "#5050fe66",
+        "$description": "Рамка поля в покое. Где стоит: DropdownInput, SearchInput, Select, TextInput",
+        "$extensions": {
+          "ds-proto": {
+            "theme": "light",
+            "source": "{brand.field.stroke}"
+          }
+        }
+      }
+    },
+    "accent": {
+      "soft": {
+        "$type": "color",
+        "$value": "#eef1ff",
+        "$description": "Мягкая подложка в цвете бренда: аватар, свечение вокруг поля в фокусе. Где стоит: Avatar, EmptyState, SearchInput, Select, TextInput",
+        "$extensions": {
+          "ds-proto": {
+            "theme": "light",
+            "source": "{accent.3}"
+          }
+        }
+      },
+      "medium": {
+        "$type": "color",
+        "$value": "#d6defe",
+        "$description": "Подложка бренда поплотнее: рамки и выделения. В компонентах пока не используется",
+        "$extensions": {
+          "ds-proto": {
+            "theme": "light",
+            "source": "{accent.5}"
+          }
+        }
+      },
+      "solid": {
+        "$type": "color",
+        "$value": "#4a47ea",
+        "$description": "Сплошной цвет бренда: счётчик в навигации, черта активной вкладки. Где стоит: NavigationItem, Tabs",
+        "$extensions": {
+          "ds-proto": {
+            "theme": "light",
+            "source": "{accent.9}"
+          }
+        }
+      },
+      "text": {
+        "$type": "color",
+        "$value": "#5152f5",
+        "$description": "Текст и иконка на мягкой подложке бренда. Где стоит: Avatar, EmptyState",
+        "$extensions": {
+          "ds-proto": {
+            "theme": "light",
+            "source": "{accent.11}"
+          }
+        }
+      }
+    },
+    "feedback": {
+      "danger-soft": {
+        "$type": "color",
+        "$value": "#feebec",
+        "$description": "Мягкая подложка сообщения об ошибке. В компонентах пока не используется",
+        "$extensions": {
+          "ds-proto": {
+            "theme": "light",
+            "source": "{red.3}"
+          }
+        }
+      },
+      "danger-solid": {
+        "$type": "color",
+        "$value": "#e5484d",
+        "$description": "Точка статуса «ошибка». Где стоит: StatusBadge",
+        "$extensions": {
+          "ds-proto": {
+            "theme": "light",
+            "source": "{red.9}"
+          }
+        }
+      },
+      "success-soft": {
+        "$type": "color",
+        "$value": "#e6f6eb",
+        "$description": "Мягкая подложка сообщения об успехе. В компонентах пока не используется",
+        "$extensions": {
+          "ds-proto": {
+            "theme": "light",
+            "source": "{green.3}"
+          }
+        }
+      },
+      "success-solid": {
+        "$type": "color",
+        "$value": "#30a46c",
+        "$description": "Точка статуса «готово». Где стоит: StatusBadge",
+        "$extensions": {
+          "ds-proto": {
+            "theme": "light",
+            "source": "{green.9}"
+          }
+        }
+      },
+      "warning-soft": {
+        "$type": "color",
+        "$value": "#fff7c2",
+        "$description": "Мягкая подложка предупреждения. В компонентах пока не используется",
+        "$extensions": {
+          "ds-proto": {
+            "theme": "light",
+            "source": "{amber.3}"
+          }
+        }
+      },
+      "warning-solid": {
+        "$type": "color",
+        "$value": "#ffc53d",
+        "$description": "Точка статуса «внимание». Где стоит: StatusBadge",
+        "$extensions": {
+          "ds-proto": {
+            "theme": "light",
+            "source": "{amber.9}"
+          }
+        }
+      },
+      "info-soft": {
+        "$type": "color",
+        "$value": "#e6f4fe",
+        "$description": "Мягкая подложка справки. В компонентах пока не используется",
+        "$extensions": {
+          "ds-proto": {
+            "theme": "light",
+            "source": "{blue.3}"
+          }
+        }
+      },
+      "info-solid": {
+        "$type": "color",
+        "$value": "#0090ff",
+        "$description": "Точка статуса «в работе». Где стоит: StatusBadge",
+        "$extensions": {
+          "ds-proto": {
+            "theme": "light",
+            "source": "{blue.9}"
+          }
+        }
+      }
+    },
+    "tag": {
+      "grey-bg": {
+        "$type": "color",
+        "$value": "#eaeaed",
+        "$description": "Фон нейтральной метки. Где стоит: Tag",
+        "$extensions": {
+          "ds-proto": {
+            "theme": "light",
+            "source": "{neutral.3}"
+          }
+        }
+      },
+      "grey-text": {
+        "$type": "color",
+        "$value": "#55555c",
+        "$description": "Текст нейтральной метки. Где стоит: Tag",
+        "$extensions": {
+          "ds-proto": {
+            "theme": "light",
+            "source": "{neutral.11}"
+          }
+        }
+      },
+      "blue-bg": {
+        "$type": "color",
+        "$value": "#e6f4fe",
+        "$description": "Фон синей метки. Где стоит: Tag",
+        "$extensions": {
+          "ds-proto": {
+            "theme": "light",
+            "source": "{blue.3}"
+          }
+        }
+      },
+      "blue-text": {
+        "$type": "color",
+        "$value": "#0d74ce",
+        "$description": "Текст синей метки. Где стоит: Tag",
+        "$extensions": {
+          "ds-proto": {
+            "theme": "light",
+            "source": "{blue.11}"
+          }
+        }
+      },
+      "green-bg": {
+        "$type": "color",
+        "$value": "#e6f6eb",
+        "$description": "Фон зелёной метки. Где стоит: Tag",
+        "$extensions": {
+          "ds-proto": {
+            "theme": "light",
+            "source": "{green.3}"
+          }
+        }
+      },
+      "green-text": {
+        "$type": "color",
+        "$value": "#218358",
+        "$description": "Текст зелёной метки. Где стоит: Tag",
+        "$extensions": {
+          "ds-proto": {
+            "theme": "light",
+            "source": "{green.11}"
+          }
+        }
+      },
+      "amber-bg": {
+        "$type": "color",
+        "$value": "#fff7c2",
+        "$description": "Фон жёлтой метки. Где стоит: Tag",
+        "$extensions": {
+          "ds-proto": {
+            "theme": "light",
+            "source": "{amber.3}"
+          }
+        }
+      },
+      "amber-text": {
+        "$type": "color",
+        "$value": "#ab6400",
+        "$description": "Текст жёлтой метки. Где стоит: Tag",
+        "$extensions": {
+          "ds-proto": {
+            "theme": "light",
+            "source": "{amber.11}"
+          }
+        }
+      },
+      "red-bg": {
+        "$type": "color",
+        "$value": "#feebec",
+        "$description": "Фон красной метки. Где стоит: Tag",
+        "$extensions": {
+          "ds-proto": {
+            "theme": "light",
+            "source": "{red.3}"
+          }
+        }
+      },
+      "red-text": {
+        "$type": "color",
+        "$value": "#ce2c31",
+        "$description": "Текст красной метки. Где стоит: Tag",
+        "$extensions": {
+          "ds-proto": {
+            "theme": "light",
+            "source": "{red.11}"
+          }
+        }
+      },
+      "accent-bg": {
+        "$type": "color",
+        "$value": "#eaebff",
+        "$description": "Фон бейджа в цвете бренда. Где стоит: Tag",
+        "$extensions": {
+          "ds-proto": {
+            "theme": "light",
+            "source": "{brand.badge.fill}"
+          }
+        }
+      },
+      "accent-text": {
+        "$type": "color",
+        "$value": "#18181b",
+        "$description": "Текст бейджа в цвете бренда. Где стоит: Tag",
+        "$extensions": {
+          "ds-proto": {
+            "theme": "light",
+            "source": "{brand.badge.text}"
+          }
+        }
+      }
+    }
+  },
+  "radius": {
+    "control": {
+      "$type": "dimension",
+      "$value": "12px",
+      "$description": "Скругление кнопок и пунктов навигации. Где стоит: Button, IconButton, NavigationItem, Toggle",
+      "$extensions": {
+        "ds-proto": {
+          "theme": "light",
+          "source": "{brand.radius.control}"
+        }
+      }
+    },
+    "field": {
+      "$type": "dimension",
+      "$value": "12px",
+      "$description": "Скругление полей ввода и списков. Не задано — как у кнопок. Где стоит: DropdownInput, SearchInput, Select, TextInput",
+      "$extensions": {
+        "ds-proto": {
+          "theme": "light",
+          "source": "{brand.radius.field}"
+        }
+      }
+    },
+    "surface": {
+      "$type": "dimension",
+      "$value": "16px",
+      "$description": "Скругление карточек, панелей, меню и окон. Где стоит: DropdownMenu, EmptyState, MiniCard, Modal, Panel, RecordList, TextInput, Toast",
+      "$extensions": {
+        "ds-proto": {
+          "theme": "light",
+          "source": "{brand.radius.surface}"
+        }
+      }
+    },
+    "badge": {
+      "$type": "dimension",
+      "$value": "8px",
+      "$description": "Скругление меток и статусов. Где стоит: StatusBadge, Tag",
+      "$extensions": {
+        "ds-proto": {
+          "theme": "light",
+          "source": "{brand.radius.badge}"
+        }
+      }
+    },
+    "small": {
+      "$type": "dimension",
+      "$value": "4px",
+      "$description": "Скругление мелочей: флажок, пункт меню, ссылка в фокусе. Бренд не меняет. Где стоит: Breadcrumbs, Checkbox, DropdownMenu, ListItem",
+      "$extensions": {
+        "ds-proto": {
+          "theme": "light",
+          "source": "{radius.4}"
+        }
+      }
+    },
+    "pill": {
+      "$type": "dimension",
+      "$value": "999px",
+      "$description": "Полное скругление: аватар, тумблер, фильтр, счётчик. Бренд не меняет. Где стоит: Avatar, FilterChip, NavigationItem, Spinner, StatusBadge, Switch, Tabs",
+      "$extensions": {
+        "ds-proto": {
+          "theme": "light",
+          "source": "{radius.full}"
+        }
+      }
+    }
+  },
+  "font": {
+    "display": {
+      "$type": "fontFamily",
+      "$value": "Poppins, \"Inter Variable\", system-ui, sans-serif",
+      "$description": "Шрифт заголовков и крупных чисел. Где стоит: EmptyState, MiniCard, Modal, Panel, TopNavigation",
+      "$extensions": {
+        "ds-proto": {
+          "theme": "light",
+          "source": "{brand.font.display}"
+        }
+      }
+    },
+    "text": {
+      "$type": "fontFamily",
+      "$value": "Poppins, \"Inter Variable\", system-ui, sans-serif",
+      "$description": "Шрифт всего остального текста. Где стоит: Button",
+      "$extensions": {
+        "ds-proto": {
+          "theme": "light",
+          "source": "{brand.font.text}"
+        }
+      }
+    },
+    "mono": {
+      "$type": "fontFamily",
+      "$value": "\"JetBrains Mono Variable\", ui-monospace, SFMono-Regular, Menlo, monospace",
+      "$description": "Шрифт кода и артикулов. В компонентах пока не используется",
+      "$extensions": {
+        "ds-proto": {
+          "theme": "light",
+          "source": "{font.family.mono}"
+        }
+      }
+    }
+  },
+  "size": {
+    "control-sm": {
+      "$type": "dimension",
+      "$value": "32px",
+      "$description": "Высота маленькой кнопки: шапки, строки, подвалы. Где стоит: Button, IconButton",
+      "$extensions": {
+        "ds-proto": {
+          "theme": "light",
+          "source": "{brand.size.control-sm}"
+        }
+      }
+    },
+    "control-md": {
+      "$type": "dimension",
+      "$value": "48px",
+      "$description": "Высота обычной кнопки: формы, пустые состояния. Где стоит: Button, IconButton",
+      "$extensions": {
+        "ds-proto": {
+          "theme": "light",
+          "source": "{brand.size.control-md}"
+        }
+      }
+    },
+    "control-text": {
+      "$type": "dimension",
+      "$value": "18px",
+      "$description": "Размер текста на обычной кнопке. Где стоит: Button",
+      "$extensions": {
+        "ds-proto": {
+          "theme": "light",
+          "source": "{brand.size.control-text}"
+        }
+      }
+    },
+    "field": {
+      "$type": "dimension",
+      "$value": "56px",
+      "$description": "Высота поля ввода, поиска и списка. Где стоит: DropdownInput, SearchInput, Select, TextInput",
+      "$extensions": {
+        "ds-proto": {
+          "theme": "light",
+          "source": "{brand.size.field}"
+        }
+      }
+    }
+  },
+  "shadow": {
+    "raised": {
+      "$type": "shadow",
+      "$value": "none",
+      "$description": "Лёгкая тень карточек, панелей и второй кнопки. Где стоит: Button, IconButton, MiniCard, Panel, RecordList, Switch, Toggle",
+      "$extensions": {
+        "ds-proto": {
+          "theme": "light",
+          "source": "{brand.shadow.raised}"
+        }
+      }
+    },
+    "overlay": {
+      "$type": "shadow",
+      "$value": "0 12px 32px rgba(17,17,19,0.16), 0 0 0 1px rgba(17,17,19,0.08)",
+      "$description": "Тень того, что открыто поверх страницы: меню, окно, сообщение. Где стоит: DropdownMenu, Modal, Toast",
+      "$extensions": {
+        "ds-proto": {
+          "theme": "light",
+          "source": "0 12px 32px rgba(17,17,19,0.16), 0 0 0 1px rgba(17,17,19,0.08)"
+        }
+      }
+    }
+  }
+}

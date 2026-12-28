@@ -1,5 +1,5 @@
 {
-  "date": "2026-10-24",
+  "date": "2026-12-28",
   "about": "Отчёт линтера контрактов. Пишется tools/lint/lint.mjs; руками не правится.",
   "scope": [
     "apps/crm/src"
@@ -562,5 +562,5 @@
       "broken": 0
     }
   },
-  "inputs": "8c983d86b5343a2f"
+  "inputs": "a5ed319d6f7b3437"
 }

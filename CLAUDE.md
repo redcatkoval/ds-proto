@@ -13,6 +13,8 @@
 | общие правила кода продуктов | `system/core/code-rules.json` | нет |
 | шаблоны экранов | `system/core/patterns/*.md` | нет |
 | токены: примитивы и роли | `system/core/tokens/*.json` | нет |
+| что может менять бренд: закрытый список мест | `system/core/tokens/brand-slots.json` | нет |
+| для чего каждая роль | `system/core/tokens/semantic.docs.json` | нет |
 | разрешённый долг | `system/core/baseline.json` | никогда — только человек |
 | кандидаты: чего в системе нет | `system/core/candidates/` | да, заводить новые |
 | бренд: токены бренда и формулировки | `system/brands/<id>/brand.json` | нет |
@@ -48,7 +50,7 @@
    Пустое состояние — EmptyState с `illustration` из набора системы;
    свою картинку не вставляй.
 5. Раскладка экрана — в CSS продукта, только семантические токены
-   (`--color-*`, `--radius-*`, `--font-*`, `--shadow-*`, `--space-*`,
+   (`--color-*`, `--radius-*`, `--size-*`, `--font-*`, `--shadow-*`, `--space-*`,
    `--font-size-*`). Цвета числом или именем не писать.
 6. Каркас — `Page` из `src/Page.tsx` продукта. Новый экран: файл в
    `src/screens/`, маршрут в `src/main.tsx`, строка в `product.json` —
